@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fund Wallet - EDESON Recharge Card Printing Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-active-page="fund-wallet" data-page-title="Fund Wallet" data-page-subtitle="Add funds to your wallet for printing operations">
+  <div class="page-shell">
+    <div id="appSidebar"></div>
+    <div class="main-wrap">
+      <div id="appTopbar"></div>
+
+      <main class="page-content">
+        <div class="page-breadcrumb">
+          <a href="dashboard.html">Dashboard</a><span class="sep">/</span><span>Fund Wallet</span>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-xl-4">
+            <div class="wallet-card mb-4" style="min-height:160px;">
+              <div>
+                <div class="wallet-label"><span>Current Wallet Balance</span></div>
+                <div class="wallet-amount">₦18.50</div>
+              </div>
+              <div style="font-size:13px;color:rgba(255,255,255,0.85);position:relative;">Available for recharge card printing.</div>
+            </div>
+
+            <div class="card-soft">
+              <div class="card-header-clean">
+                <div>
+                  <h5>Funding Instructions</h5>
+                  <p>How to fund your wallet.</p>
+                </div>
+              </div>
+              <div class="card-body-clean">
+                <div class="note-box">
+                  <h6><i class="fa-solid fa-circle-info" style="color:#3775D7;"></i> Payment Steps</h6>
+                  <ul>
+                    <li>Make payment using your preferred method.</li>
+                    <li>Enter the amount you paid and the payment reference.</li>
+                    <li>Upload proof of payment (screenshot or receipt).</li>
+                    <li>Submit the funding request for review.</li>
+                    <li>Your wallet will be credited after confirmation (Stage 2 backend).</li>
+                  </ul>
+                </div>
+                <div class="mt-4 p-3" style="background:#f8fafc;border:1px solid #e3e9f2;border-radius:12px;">
+                  <div class="fw-600 mb-2" style="font-size:14px;color:#1D2638;">Sample Payment Details (Demo)</div>
+                  <div class="muted-sm mb-1"><strong>Bank:</strong> Example Bank</div>
+                  <div class="muted-sm mb-1"><strong>Account Name:</strong> Edeson InfoTech Global Services</div>
+                  <div class="muted-sm mb-1"><strong>Account Number:</strong> 0000000000</div>
+                  <div class="demo-note mt-2">Replace with real payment details in production.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-xl-8">
+            <div class="card-soft mb-4">
+              <div class="card-header-clean">
+                <div>
+                  <h5>Submit Funding Request</h5>
+                  <p>Fill in the details of your wallet funding payment.</p>
+                </div>
+              </div>
+              <div class="card-body-clean">
+                <div class="inline-alert" id="fundAlert"></div>
+                <form id="fundWalletForm" novalidate>
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label-ed" for="fundAmount">Funding Amount (₦)</label>
+                      <input type="number" class="form-control-ed" id="fundAmount" placeholder="Enter amount" min="100" data-required="true">
+                      <div class="form-error">Please enter a valid amount (minimum ₦100).</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label-ed" for="paymentMethod">Payment Method</label>
+                      <select class="form-select-ed" id="paymentMethod" data-required="true">
+                        <option value="">Select payment method</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                        <option value="USSD">USSD</option>
+                        <option value="Card Payment">Card Payment</option>
+                        <option value="Cash Deposit">Cash Deposit</option>
+                        <option value="Mobile Money">Mobile Money</option>
+                      </select>
+                      <div class="form-error">Please select a payment method.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label-ed" for="paymentRef">Payment Reference</label>
+                      <input type="text" class="form-control-ed" id="paymentRef" placeholder="e.g. bank transfer reference" data-required="true">
+                      <div class="form-error">Payment reference is required.</div>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label-ed" for="paymentEvidence">Upload Payment Evidence</label>
+                      <input type="file" class="form-control-ed" id="paymentEvidence" accept="image/*,.pdf" style="padding:9px 12px;">
+                      <div class="form-hint" id="evidenceName">No file selected. (Optional in demo)</div>
+                    </div>
+                    <div class="col-12">
+                      <label class="form-label-ed" for="fundNote">Note (Optional)</label>
+                      <textarea class="form-control-ed" id="fundNote" placeholder="Add any extra information about this payment..." rows="3"></textarea>
+                    </div>
+                  </div>
+                  <div class="d-flex gap-2 flex-wrap mt-4">
+                    <button type="submit" class="btn-primary-ed"><i class="fa-solid fa-paper-plane"></i> Submit Funding Request</button>
+                    <button type="reset" class="btn-outline-ed" id="fundResetBtn">Reset</button>
+                  </div>
+                  <p class="demo-note mt-3 mb-0">Frontend demo only. Requests are not saved to a server.</p>
+                </form>
+              </div>
+            </div>
+
+            <div class="card-soft">
+              <div class="card-header-clean">
+                <div>
+                  <h5>Wallet Funding History</h5>
+                  <p>Your recent funding requests.</p>
+                </div>
+                <a href="wallet-history.html" class="btn-outline-ed btn-sm-ed">View Full History</a>
+              </div>
+              <div class="card-body-clean p-0">
+                <div class="table-wrap">
+                  <table class="table-ed">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>Reference</th>
+                        <th>Amount</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fundHistoryBody">
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Funding Details Modal -->
+  <div class="modal-ed-backdrop" id="fundDetailModal">
+    <div class="modal-ed" role="dialog" aria-modal="true" aria-labelledby="fundDetailTitle">
+      <div class="modal-ed-header">
+        <h5 id="fundDetailTitle">Funding Request Details</h5>
+        <button type="button" class="modal-close" data-modal-close="fundDetailModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-ed-body" id="fundDetailBody"></div>
+      <div class="modal-ed-footer">
+        <button type="button" class="btn-primary-ed" data-modal-close="fundDetailModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('edeson:ready', function () {
+      const history = EdesonApp.demoData.fundingHistory.slice();
+      const tbody = document.getElementById('fundHistoryBody');
+      const form = document.getElementById('fundWalletForm');
+      const alertBox = document.getElementById('fundAlert');
+
+      function renderHistory() {
+        tbody.innerHTML = history.map((r, idx) => {
+          const cls = r.status === 'Approved' ? 'success' : (r.status === 'Pending' ? 'pending' : 'failed');
+          return `<tr>
+            <td>${EdesonApp.niceDate(r.date)}</td>
+            <td><span class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(r.ref)}</span></td>
+            <td>${EdesonApp.formatNairaShort(r.amount)}</td>
+            <td><span class="badge-status ${cls}">${EdesonApp.escapeHtml(r.status)}</span></td>
+            <td><button class="action-link" data-fund-view="${idx}" title="View"><i class="fa-regular fa-eye"></i></button></td>
+          </tr>`;
+        }).join('');
+      }
+
+      tbody.addEventListener('click', function (e) {
+        const btn = e.target.closest('[data-fund-view]');
+        if (!btn) return;
+        const r = history[Number(btn.getAttribute('data-fund-view'))];
+        if (!r) return;
+        document.getElementById('fundDetailBody').innerHTML = `
+          <div class="row g-3">
+            <div class="col-6"><div class="muted-sm">Reference</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(r.ref)}</div></div>
+            <div class="col-6"><div class="muted-sm">Date</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.niceDate(r.date)}</div></div>
+            <div class="col-6"><div class="muted-sm">Amount</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.formatNairaShort(r.amount)}</div></div>
+            <div class="col-6"><div class="muted-sm">Status</div><div><span class="badge-status ${r.status==='Approved'?'success':(r.status==='Pending'?'pending':'failed')}">${EdesonApp.escapeHtml(r.status)}</span></div></div>
+          </div>
+          <p class="demo-note mt-4 mb-0">Frontend demo record.</p>`;
+        EdesonApp.openModal('fundDetailModal');
+      });
+
+      document.getElementById('paymentEvidence').addEventListener('change', function () {
+        const name = this.files.length ? this.files[0].name : 'No file selected. (Optional in demo)';
+        document.getElementById('evidenceName').textContent = this.files.length ? 'Selected: ' + name : name;
+      });
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        let ok = true;
+        const amount = document.getElementById('fundAmount');
+        const method = document.getElementById('paymentMethod');
+        const ref = document.getElementById('paymentRef');
+
+        if (!amount.value || Number(amount.value) < 100) {
+          amount.classList.add('is-invalid'); amount.closest('.col-md-6').querySelector('.form-error').classList.add('show'); ok = false;
+        } else { amount.classList.remove('is-invalid'); amount.closest('.col-md-6').querySelector('.form-error').classList.remove('show'); }
+
+        if (!method.value) { method.classList.add('is-invalid'); method.closest('.col-md-6').querySelector('.form-error').classList.add('show'); ok = false; }
+        else { method.classList.remove('is-invalid'); method.closest('.col-md-6').querySelector('.form-error').classList.remove('show'); }
+
+        if (!ref.value.trim()) { ref.classList.add('is-invalid'); ref.closest('.col-md-6').querySelector('.form-error').classList.add('show'); ok = false; }
+        else { ref.classList.remove('is-invalid'); ref.closest('.col-md-6').querySelector('.form-error').classList.remove('show'); }
+
+        if (!ok) return;
+
+        history.unshift({
+          date: EdesonApp.todayISO(),
+          ref: ref.value.trim(),
+          amount: Number(amount.value),
+          status: 'Pending',
+          action: 'View'
+        });
+        renderHistory();
+        alertBox.className = 'inline-alert success show';
+        alertBox.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>Funding request submitted successfully (frontend demo).</span>';
+        EdesonApp.showToast('Request submitted', 'Your funding request was added to the demo history.', 'success');
+        form.reset();
+        document.getElementById('evidenceName').textContent = 'No file selected. (Optional in demo)';
+      });
+
+      document.getElementById('fundResetBtn').addEventListener('click', function () {
+        setTimeout(() => {
+          form.querySelectorAll('.is-invalid').forEach(el => el.classList.remove('is-invalid'));
+          form.querySelectorAll('.form-error').forEach(el => el.classList.remove('show'));
+          alertBox.className = 'inline-alert';
+          document.getElementById('evidenceName').textContent = 'No file selected. (Optional in demo)';
+        }, 0);
+      });
+
+      renderHistory();
+    });
+  </script>
+</body>
+</html>

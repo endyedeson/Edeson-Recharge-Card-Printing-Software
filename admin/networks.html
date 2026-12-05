@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Network Management - EDESON Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-active-page="admin-networks" data-page-title="Network Management" data-page-subtitle="Manage supported telecom networks">
+  <div class="page-shell">
+    <div id="appSidebar"></div>
+    <div class="main-wrap">
+      <div id="appTopbar"></div>
+      <main class="page-content">
+        <div class="page-breadcrumb"><a href="dashboard.html">Admin</a><span class="sep">/</span><span>Network Management</span></div>
+        <div class="card-soft">
+          <div class="card-header-clean">
+            <div><h5>Supported Networks</h5><p>Configure the telecom networks available on the platform.</p></div>
+            <button class="btn-primary-ed btn-sm-ed" id="addNetworkBtn"><i class="fa-solid fa-plus"></i> Add Network</button>
+          </div>
+          <div class="card-body-clean p-0">
+            <div class="table-wrap">
+              <table class="table-ed">
+                <thead><tr><th>Network</th><th>Code</th><th>USSD Recharge Format</th><th>Status</th><th>Available PINs</th><th>Action</th></tr></thead>
+                <tbody id="networksBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-ed-backdrop" id="networkModal">
+    <div class="modal-ed" role="dialog" aria-modal="true">
+      <div class="modal-ed-header"><h5 id="networkModalTitle">Add Network</h5><button type="button" class="modal-close" data-modal-close="networkModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-ed-body">
+        <div class="inline-alert" id="networkAlert"></div>
+        <form id="networkForm" novalidate>
+          <input type="hidden" id="netIndex">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label-ed" for="netName">Network Name</label><input type="text" class="form-control-ed" id="netName" data-required="true"><div class="form-error">Name is required.</div></div>
+            <div class="col-md-6"><label class="form-label-ed" for="netCode">Network Code</label><input type="text" class="form-control-ed" id="netCode" data-required="true" placeholder="e.g. MTN"><div class="form-error">Code is required.</div></div>
+            <div class="col-md-8"><label class="form-label-ed" for="netUssd">USSD Recharge Format</label><input type="text" class="form-control-ed" id="netUssd" placeholder="e.g. *311*PIN#"></div>
+            <div class="col-md-4"><label class="form-label-ed" for="netStatus">Status</label><select class="form-select-ed" id="netStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-ed-footer"><button type="button" class="btn-outline-ed" data-modal-close="networkModal">Cancel</button><button type="button" class="btn-primary-ed" id="saveNetworkBtn">Save Network</button></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('edeson:ready', function () {
+      const networks = [
+        { name:'MTN', code:'MTN', ussd:'*311*PIN#', status:'Active', pins:'N/A' },
+        { name:'Airtel', code:'AIRTEL', ussd:'*311*PIN#', status:'Active', pins:'N/A' },
+        { name:'Glo', code:'GLO', ussd:'*311*PIN#', status:'Active', pins:'N/A' },
+        { name:'9mobile', code:'9MOBILE', ussd:'*311*PIN#', status:'Active', pins:'N/A' }
+      ];
+      const tbody = document.getElementById('networksBody');
+      function render() {
+        tbody.innerHTML = networks.map((n,i) => `<tr>
+          <td><span class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(n.name)}</span></td>
+          <td>${EdesonApp.escapeHtml(n.code)}</td>
+          <td><code style="font-size:12px;background:#f6f8fb;padding:4px 8px;border-radius:6px;">${EdesonApp.escapeHtml(n.ussd)}</code></td>
+          <td><span class="badge-status ${n.status==='Active'?'success':'neutral'}">${n.status}</span></td>
+          <td>${n.pins}</td>
+          <td><div class="actions-cell"><button class="action-link" data-edit="${i}" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button><button class="action-link" data-toggle="${i}" title="Toggle status"><i class="fa-solid fa-power-off"></i></button></div></td>
+        </tr>`).join('');
+      }
+      function openModal(i) {
+        document.getElementById('netIndex').value = i === null ? '' : String(i);
+        document.getElementById('networkModalTitle').textContent = i === null ? 'Add Network' : 'Edit Network';
+        const n = i === null ? {name:'',code:'',ussd:'',status:'Active'} : networks[i];
+        document.getElementById('netName').value = n.name; document.getElementById('netCode').value = n.code; document.getElementById('netUssd').value = n.ussd; document.getElementById('netStatus').value = n.status;
+        document.getElementById('networkAlert').className='inline-alert';
+        ['netName','netCode'].forEach(id=>{const el=document.getElementById(id); el.classList.remove('is-invalid'); el.closest('.col-md-6').querySelector('.form-error').classList.remove('show');});
+        EdesonApp.openModal('networkModal');
+      }
+      document.getElementById('addNetworkBtn').addEventListener('click', () => openModal(null));
+      tbody.addEventListener('click', function (e) {
+        const edit = e.target.closest('[data-edit]'); const toggle = e.target.closest('[data-toggle]');
+        if (edit) openModal(Number(edit.getAttribute('data-edit')));
+        if (toggle) { const i=Number(toggle.getAttribute('data-toggle')); networks[i].status = networks[i].status==='Active'?'Inactive':'Active'; render(); EdesonApp.showToast('Updated','Network status updated (demo).','success'); }
+      });
+      document.getElementById('saveNetworkBtn').addEventListener('click', function () {
+        const name=document.getElementById('netName'); const code=document.getElementById('netCode'); let ok=true;
+        [{el:name,id:'netName'},{el:code,id:'netCode'}].forEach(x=>{ if(!x.el.value.trim()){x.el.classList.add('is-invalid'); x.el.closest('.col-md-6').querySelector('.form-error').classList.add('show'); ok=false;} else {x.el.classList.remove('is-invalid'); x.el.closest('.col-md-6').querySelector('.form-error').classList.remove('show');}});
+        if(!ok) return;
+        const idx = document.getElementById('netIndex').value;
+        const payload = { name:name.value.trim(), code:code.value.trim().toUpperCase(), ussd:document.getElementById('netUssd').value.trim()||'*311*PIN#', status:document.getElementById('netStatus').value, pins:'N/A' };
+        if (idx==='') networks.push(payload); else networks[Number(idx)] = {...networks[Number(idx)], ...payload};
+        EdesonApp.closeModal('networkModal'); render(); EdesonApp.showToast('Saved','Network saved (frontend demo).','success');
+      });
+      render();
+    });
+  </script>
+</body>
+</html>

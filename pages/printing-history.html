@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Printing History - EDESON Recharge Card Printing Software</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-active-page="printing-history" data-page-title="Printing History" data-page-subtitle="Track all recharge card printing activities">
+  <div class="page-shell">
+    <div id="appSidebar"></div>
+    <div class="main-wrap">
+      <div id="appTopbar"></div>
+
+      <main class="page-content">
+        <div class="page-breadcrumb">
+          <a href="dashboard.html">Dashboard</a><span class="sep">/</span><span>Printing History</span>
+        </div>
+
+        <div class="card-soft">
+          <div class="card-header-clean">
+            <div>
+              <h5>Printing History</h5>
+              <p>View previously printed recharge card batches.</p>
+            </div>
+            <a href="print-cards.html" class="btn-primary-ed btn-sm-ed"><i class="fa-solid fa-print"></i> New Print</a>
+          </div>
+          <div class="card-body-clean">
+            <div class="filters-bar mb-4">
+              <div class="filter-group search-group">
+                <label class="form-label-ed" for="phSearch">Search</label>
+                <input type="text" class="form-control-ed" id="phSearch" placeholder="Search by reference or network...">
+              </div>
+              <div class="filter-group">
+                <label class="form-label-ed" for="phNetwork">Network</label>
+                <select class="form-select-ed" id="phNetwork">
+                  <option value="">All Networks</option>
+                  <option value="MTN">MTN</option>
+                  <option value="Airtel">Airtel</option>
+                  <option value="Glo">Glo</option>
+                  <option value="9mobile">9mobile</option>
+                </select>
+              </div>
+              <div class="filter-group">
+                <label class="form-label-ed" for="phStatus">Status</label>
+                <select class="form-select-ed" id="phStatus">
+                  <option value="">All Status</option>
+                  <option value="Printed">Printed</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="table-ed">
+                <thead>
+                  <tr>
+                    <th>Transaction Ref</th>
+                    <th>Network</th>
+                    <th>Denomination</th>
+                    <th>Quantity Printed</th>
+                    <th>Date</th>
+                    <th>Printing Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="printingHistoryBody"></tbody>
+              </table>
+            </div>
+            <div id="phEmpty" class="empty-state" style="display:none;">
+              <div class="empty-icon"><i class="fa-solid fa-print"></i></div>
+              <h6>No printing records found</h6>
+              <p>Your printing history will appear here once you print recharge cards.</p>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div class="modal-ed-backdrop" id="receiptModal">
+    <div class="modal-ed" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+      <div class="modal-ed-header">
+        <h5 id="receiptTitle">Printing Receipt</h5>
+        <button type="button" class="modal-close" data-modal-close="receiptModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-ed-body" id="receiptBody"></div>
+      <div class="modal-ed-footer">
+        <button type="button" class="btn-outline-ed" data-modal-close="receiptModal">Close</button>
+        <button type="button" class="btn-primary-ed" id="printReceiptBtn"><i class="fa-solid fa-print"></i> Print Receipt</button>
+      </div>
+    </div>
+  </div>
+  <div class="print-area" id="receiptPrintArea"></div>
+
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('edeson:ready', function () {
+      const data = EdesonApp.demoData.printingHistory.slice();
+      const tbody = document.getElementById('printingHistoryBody');
+      const empty = document.getElementById('phEmpty');
+      const search = document.getElementById('phSearch');
+      const net = document.getElementById('phNetwork');
+      const status = document.getElementById('phStatus');
+      let current = null;
+
+      function render() {
+        const q = search.value.trim().toLowerCase();
+        const n = net.value;
+        const s = status.value;
+        const rows = data.filter(r => {
+          const matchQ = !q || r.ref.toLowerCase().includes(q) || r.network.toLowerCase().includes(q);
+          const matchN = !n || r.network === n;
+          const matchS = !s || r.status === s;
+          return matchQ && matchN && matchS;
+        });
+        tbody.innerHTML = rows.map(r => {
+          const badge = r.status === 'Printed' ? 'success' : 'pending';
+          return `<tr>
+            <td><span class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(r.ref)}</span></td>
+            <td>${EdesonApp.escapeHtml(r.network)}</td>
+            <td>₦${Number(r.denomination).toLocaleString()}</td>
+            <td>${r.qty}</td>
+            <td>${EdesonApp.niceDate(r.date)}</td>
+            <td><span class="badge-status ${badge}">${EdesonApp.escapeHtml(r.status)}</span></td>
+            <td>
+              <div class="actions-cell">
+                <button type="button" class="action-link" title="View receipt" data-view="${r.ref}"><i class="fa-regular fa-eye"></i></button>
+                <button type="button" class="action-link" title="Print receipt" data-print="${r.ref}"><i class="fa-solid fa-print"></i></button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+        empty.style.display = rows.length ? 'none' : 'block';
+      }
+
+      function buildReceipt(ref) {
+        const r = data.find(x => x.ref === ref);
+        if (!r) return '';
+        current = r;
+        return `
+          <div style="border:1px solid #e3e9f2;border-radius:12px;padding:24px;background:#fff;">
+            <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #edf1f6;">
+              <div>
+                <div style="font-size:20px;font-weight:800;color:#1D2638;">EDESON</div>
+                <div style="font-size:12px;color:#6b7a90;">Recharge Card Printing Software</div>
+              </div>
+              <div style="text-align:right;">
+                <div style="font-size:13px;color:#6b7a90;">Receipt</div>
+                <div style="font-size:16px;font-weight:700;color:#1D2638;">${EdesonApp.escapeHtml(r.ref)}</div>
+              </div>
+            </div>
+            <div class="row g-3">
+              <div class="col-6"><div class="muted-sm">Network</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(r.network)}</div></div>
+              <div class="col-6"><div class="muted-sm">Denomination</div><div class="fw-600" style="color:#1D2638;">₦${Number(r.denomination).toLocaleString()}</div></div>
+              <div class="col-6"><div class="muted-sm">Quantity Printed</div><div class="fw-600" style="color:#1D2638;">${r.qty}</div></div>
+              <div class="col-6"><div class="muted-sm">Date</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.niceDate(r.date)}</div></div>
+              <div class="col-6"><div class="muted-sm">Status</div><div><span class="badge-status ${r.status==='Printed'?'success':'pending'}">${EdesonApp.escapeHtml(r.status)}</span></div></div>
+              <div class="col-6"><div class="muted-sm">Total Value</div><div class="fw-600" style="color:#1D2638;">₦${(r.qty * r.denomination).toLocaleString()}</div></div>
+            </div>
+            <p class="demo-note mt-4 mb-0">This is a frontend demo receipt.</p>
+          </div>`;
+      }
+
+      tbody.addEventListener('click', function (e) {
+        const viewBtn = e.target.closest('[data-view]');
+        const printBtn = e.target.closest('[data-print]');
+        if (viewBtn) {
+          document.getElementById('receiptBody').innerHTML = buildReceipt(viewBtn.getAttribute('data-view'));
+          EdesonApp.openModal('receiptModal');
+        }
+        if (printBtn) {
+          const html = buildReceipt(printBtn.getAttribute('data-print'));
+          document.getElementById('receiptBody').innerHTML = html;
+          document.getElementById('receiptPrintArea').innerHTML = html;
+          setTimeout(() => window.print(), 120);
+        }
+      });
+
+      document.getElementById('printReceiptBtn').addEventListener('click', function () {
+        document.getElementById('receiptPrintArea').innerHTML = document.getElementById('receiptBody').innerHTML;
+        setTimeout(() => window.print(), 100);
+      });
+
+      [search, net, status].forEach(el => { el.addEventListener('input', render); el.addEventListener('change', render); });
+      render();
+    });
+  </script>
+</body>
+</html>

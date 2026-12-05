@@ -1,0 +1,94 @@
+/* Responsive rules for EDESON */
+
+@media (max-width: 1199.98px) {
+  .welcome-card h2 { font-size: 24px; }
+  .wallet-amount { font-size: 34px; }
+}
+
+@media (max-width: 991.98px) {
+  .sidebar {
+    transform: translateX(-100%);
+    box-shadow: none;
+  }
+  .sidebar.show {
+    transform: translateX(0);
+    box-shadow: 12px 0 30px rgba(0,0,0,0.12);
+  }
+  .main-wrap { margin-left: 0; }
+  .page-content { padding: 22px; }
+  .topbar { padding: 14px 20px; }
+  .profile-meta { display: none; }
+  .profile-trigger { padding: 4px; }
+  .welcome-card { padding: 24px; }
+  .welcome-illustration { width: 160px; min-width: 120px; }
+  .auth-card { grid-template-columns: 1fr; max-width: 680px; min-height: auto; }
+  .auth-illustration { min-height: auto; padding: 34px 24px; }
+  .auth-form-side { padding: 10px 0; max-width: 100%; }
+  .auth-top { padding: 20px 24px; }
+  .auth-wrap { padding: 10px 24px 30px; }
+}
+
+@media (max-width: 767.98px) {
+  .page-content { padding: 18px 16px; }
+  .topbar { padding: 12px 16px; min-height: 70px; }
+  .page-title-wrap h1 { font-size: 18px; }
+  .page-title-wrap p { display: none; }
+  .welcome-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .welcome-illustration { width: 180px; align-self: center; margin-bottom: -10px; }
+  .wallet-card { padding: 24px; }
+  .wallet-amount { font-size: 32px; }
+  .network-card { padding: 20px; gap: 16px; }
+  .network-logo-wrap { width: 72px; height: 72px; font-size: 14px; }
+  .network-logo-wrap.airtel { font-size: 22px; }
+  .network-logo-wrap.glo { font-size: 20px; }
+  .network-info h5 { font-size: 18px; margin-bottom: 12px; }
+  .card-soft .card-header-clean { padding: 18px; }
+  .card-soft .card-body-clean { padding: 18px; }
+  .filters-bar { flex-direction: column; align-items: stretch; }
+  .filters-bar .filter-group,
+  .filters-bar .filter-group.search-group { min-width: 0; width: 100%; }
+  .filters-bar .filter-actions { width: 100%; }
+  .filters-bar .filter-actions .btn-primary-ed,
+  .filters-bar .filter-actions .btn-outline-ed { flex: 1; justify-content: center; }
+  .pagination-ed { flex-direction: column; align-items: flex-start; }
+  .auth-top { flex-direction: column; align-items: flex-start; padding: 18px 20px; }
+  .auth-top-links { gap: 14px; flex-wrap: wrap; }
+  .auth-wrap { padding: 8px 16px 24px; }
+  .auth-form-side h1 { font-size: 28px; }
+  .auth-illustration-inner h2 { font-size: 24px; }
+  .stat-card { padding: 18px; }
+  .modal-ed-header, .modal-ed-body, .modal-ed-footer { padding-left: 18px; padding-right: 18px; }
+  .voucher-card { padding: 18px; }
+  .voucher-pin-box .pin { font-size: 20px; }
+}
+
+@media (max-width: 575.98px) {
+  .topbar-right { gap: 8px; }
+  .topbar-btn, .sidebar-toggle { width: 40px; height: 40px; }
+  .welcome-card h2 { font-size: 22px; }
+  .network-meta-row { font-size: 13px; }
+  .tabs-ed { gap: 0; }
+  .tab-ed-btn { padding: 12px 12px; font-size: 13px; }
+  .auth-footer { padding: 16px 20px 24px; }
+  .page-actions { width: 100%; }
+  .page-actions .btn-primary-ed, .page-actions .btn-outline-ed { width: 100%; justify-content: center; }
+}
+
+/* Sidebar desktop collapsed state */
+@media (min-width: 992px) {
+  body.sidebar-collapsed .sidebar { width: 88px; }
+  body.sidebar-collapsed .main-wrap { margin-left: 88px; }
+  body.sidebar-collapsed .brand-text,
+  body.sidebar-collapsed .menu-label,
+  body.sidebar-collapsed .menu-link .menu-text,
+  body.sidebar-collapsed .menu-link .menu-caret,
+  body.sidebar-collapsed .submenu,
+  body.sidebar-collapsed .sidebar-footer { display: none !important; }
+  body.sidebar-collapsed .sidebar-brand { justify-content: center; padding-left: 0; padding-right: 0; }
+  body.sidebar-collapsed .menu-link { justify-content: center; padding-left: 0; padding-right: 0; }
+  body.sidebar-collapsed .menu-link .menu-icon { margin: 0; font-size: 18px; }
+  body.sidebar-collapsed .menu-item { position: relative; }
+}

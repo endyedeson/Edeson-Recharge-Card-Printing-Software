@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Denominations - EDESON Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body data-active-page="admin-denominations" data-page-title="Denominations" data-page-subtitle="Manage recharge card denomination values">
+  <div class="page-shell">
+    <div id="appSidebar"></div>
+    <div class="main-wrap">
+      <div id="appTopbar"></div>
+      <main class="page-content">
+        <div class="page-breadcrumb"><a href="dashboard.html">Admin</a><span class="sep">/</span><span>Denominations</span></div>
+        <div class="card-soft">
+          <div class="card-header-clean">
+            <div><h5>Recharge Denominations</h5><p>Configure the available recharge card denominations.</p></div>
+            <button class="btn-primary-ed btn-sm-ed" id="addDenomBtn"><i class="fa-solid fa-plus"></i> Add Denomination</button>
+          </div>
+          <div class="card-body-clean p-0">
+            <div class="table-wrap">
+              <table class="table-ed">
+                <thead><tr><th>Denomination</th><th>Value (₦)</th><th>Description</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="denomBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-ed-backdrop" id="denomModal">
+    <div class="modal-ed" role="dialog" aria-modal="true">
+      <div class="modal-ed-header"><h5 id="denomModalTitle">Add Denomination</h5><button type="button" class="modal-close" data-modal-close="denomModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="modal-ed-body">
+        <div class="inline-alert" id="denomAlert"></div>
+        <form id="denomForm" novalidate>
+          <input type="hidden" id="denomIndex">
+          <div class="row g-3">
+            <div class="col-md-6"><label class="form-label-ed" for="denomValue">Value (₦)</label><input type="number" class="form-control-ed" id="denomValue" min="1" placeholder="e.g. 100"><div class="form-error">Enter a valid amount.</div></div>
+            <div class="col-md-6"><label class="form-label-ed" for="denomStatus">Status</label><select class="form-select-ed" id="denomStatus"><option value="Active">Active</option><option value="Inactive">Inactive</option></select></div>
+            <div class="col-12"><label class="form-label-ed" for="denomDesc">Description</label><input type="text" class="form-control-ed" id="denomDesc" placeholder="Optional description"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-ed-footer"><button type="button" class="btn-outline-ed" data-modal-close="denomModal">Cancel</button><button type="button" class="btn-primary-ed" id="saveDenomBtn">Save Denomination</button></div>
+    </div>
+  </div>
+
+  <script src="../assets/js/app.js"></script>
+  <script>
+    document.addEventListener('edeson:ready', function () {
+      const denoms = [
+        { value:50, desc:'₦50 recharge denomination', status:'Active' },
+        { value:100, desc:'₦100 recharge denomination', status:'Active' },
+        { value:200, desc:'₦200 recharge denomination', status:'Active' },
+        { value:500, desc:'₦500 recharge denomination', status:'Active' },
+        { value:1000, desc:'₦1,000 recharge denomination', status:'Active' }
+      ];
+      const tbody = document.getElementById('denomBody');
+      function render() {
+        tbody.innerHTML = denoms.map((d,i) => `<tr>
+          <td><span class="fw-700" style="color:#1D2638;">₦${Number(d.value).toLocaleString()}</span></td>
+          <td>${Number(d.value).toLocaleString()}</td>
+          <td>${EdesonApp.escapeHtml(d.desc || '-')}</td>
+          <td><span class="badge-status ${d.status==='Active'?'success':'neutral'}">${d.status}</span></td>
+          <td><div class="actions-cell"><button class="action-link" data-edit="${i}" title="Edit"><i class="fa-regular fa-pen-to-square"></i></button><button class="action-link" data-toggle="${i}" title="Toggle status"><i class="fa-solid fa-power-off"></i></button></div></td>
+        </tr>`).join('');
+      }
+      function openModal(i) {
+        document.getElementById('denomIndex').value = i===null?'':String(i);
+        document.getElementById('denomModalTitle').textContent = i===null?'Add Denomination':'Edit Denomination';
+        const d = i===null ? {value:'',desc:'',status:'Active'} : denoms[i];
+        document.getElementById('denomValue').value = d.value;
+        document.getElementById('denomDesc').value = d.desc;
+        document.getElementById('denomStatus').value = d.status;
+        document.getElementById('denomAlert').className='inline-alert';
+        const valEl = document.getElementById('denomValue');
+        valEl.classList.remove('is-invalid'); valEl.closest('.col-md-6').querySelector('.form-error').classList.remove('show');
+        EdesonApp.openModal('denomModal');
+      }
+      document.getElementById('addDenomBtn').addEventListener('click', ()=>openModal(null));
+      tbody.addEventListener('click', function (e) {
+        const edit=e.target.closest('[data-edit]'); const toggle=e.target.closest('[data-toggle]');
+        if (edit) openModal(Number(edit.getAttribute('data-edit')));
+        if (toggle) { const i=Number(toggle.getAttribute('data-toggle')); denoms[i].status = denoms[i].status==='Active'?'Inactive':'Active'; render(); EdesonApp.showToast('Updated','Denomination status updated (demo).','success'); }
+      });
+      document.getElementById('saveDenomBtn').addEventListener('click', function () {
+        const valEl=document.getElementById('denomValue'); const val=Number(valEl.value);
+        if(!val || val <= 0){ valEl.classList.add('is-invalid'); valEl.closest('.col-md-6').querySelector('.form-error').classList.add('show'); return; }
+        valEl.classList.remove('is-invalid'); valEl.closest('.col-md-6').querySelector('.form-error').classList.remove('show');
+        const idx = document.getElementById('denomIndex').value;
+        const payload = { value:val, desc:document.getElementById('denomDesc').value.trim() || `₦${val.toLocaleString()} recharge denomination`, status:document.getElementById('denomStatus').value };
+        if (idx==='') denoms.push(payload); else denoms[Number(idx)] = payload;
+        denoms.sort((a,b)=>a.value-b.value);
+        EdesonApp.closeModal('denomModal'); render(); EdesonApp.showToast('Saved','Denomination saved (frontend demo).','success');
+      });
+      render();
+    });
+  </script>
+</body>
+</html>

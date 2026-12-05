@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - EDESON Recharge Card Printing Software</title>
+  <meta name="description" content="Sign in to EDESON Recharge Card Printing Software to manage and print recharge cards.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+<body class="auth-page">
+  <div class="auth-top">
+    <a class="auth-brand" href="login.html" aria-label="EDESON home">
+      <span class="brand-mark">E</span>
+      <span class="brand-name-auth">EDESON</span>
+    </a>
+    <div class="auth-top-links">
+      <a href="faq.html"><i class="fa-regular fa-circle-question me-1"></i> FAQ</a>
+      <a href="#" id="contactSupportLink"><i class="fa-solid fa-headset me-1"></i> Contact Support</a>
+    </div>
+  </div>
+
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-illustration">
+        <div class="auth-illustration-inner">
+          <div class="illu-art">
+            <img src="../assets/images/illustrations/login-illustration.svg" alt="Illustration showing recharge card printing management" style="width:100%;max-width:420px;margin:0 auto;">
+          </div>
+          <h2>Manage &amp; Print Recharge Cards</h2>
+          <p>A simple, professional platform to manage PIN inventory, print recharge vouchers, and track your business operations in one place.</p>
+        </div>
+      </div>
+
+      <div class="auth-form-side">
+        <div class="auth-kicker">Welcome back</div>
+        <h1>Sign in</h1>
+        <p class="auth-sub">Login to <strong>EDESON RECHARGE CARD PRINTING SOFTWARE</strong>.</p>
+
+        <div class="inline-alert" id="loginAlert" role="alert"></div>
+
+        <form class="auth-form" id="loginForm" novalidate>
+          <div class="form-group">
+            <label class="form-label-ed" for="loginEmail">Username or Email</label>
+            <input type="text" class="form-control-ed" id="loginEmail" placeholder="Enter your username or email" autocomplete="username" data-required="true" data-error="Please enter your username or email.">
+            <div class="form-error">Please enter your username or email.</div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label-ed" for="loginPassword">Password</label>
+            <div class="input-icon-wrap">
+              <input type="password" class="form-control-ed" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" data-required="true" data-error="Please enter your password.">
+              <button type="button" class="input-icon-btn" data-toggle-password="loginPassword" aria-label="Show password">
+                <i class="fa-regular fa-eye"></i>
+              </button>
+            </div>
+            <div class="form-error">Please enter your password.</div>
+          </div>
+
+          <div class="form-row-between">
+            <label class="remember-me">
+              <input type="checkbox" id="rememberMe">
+              <span>Remember me</span>
+            </label>
+            <a href="#" id="forgotPasswordLink" class="link-sm">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-login" id="loginBtn">
+            <span class="btn-text">Login</span>
+          </button>
+        </form>
+
+        <div class="auth-alt">
+          Don't have an account? <a href="#" id="createAccountLink" class="fw-600">Create an account</a>
+        </div>
+
+        <div class="auth-support">
+          <span><i class="fa-solid fa-phone" style="color:#3775D7;"></i> +234 000 000 0000</span>
+          <span><i class="fa-solid fa-envelope" style="color:#3775D7;"></i> support@edesoninfotech.com</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="auth-footer">
+    &copy; 2026 Edeson InfoTech Global Services. All Rights Reserved.
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-ed-backdrop" id="forgotPasswordModal">
+    <div class="modal-ed" role="dialog" aria-modal="true" aria-labelledby="forgotPasswordTitle">
+      <div class="modal-ed-header">
+        <h5 id="forgotPasswordTitle">Reset Password</h5>
+        <button type="button" class="modal-close" data-modal-close="forgotPasswordModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-ed-body">
+        <p class="text-muted" style="font-size:14px;margin-bottom:18px;">Enter your email address and we'll send you a password reset instruction. <span class="demo-note">(Frontend demo only)</span></p>
+        <div class="inline-alert" id="forgotAlert"></div>
+        <form id="forgotPasswordForm" novalidate>
+          <div class="form-group mb-0">
+            <label class="form-label-ed" for="resetEmail">Email Address</label>
+            <input type="email" class="form-control-ed" id="resetEmail" placeholder="Enter your email address" data-required="true" data-error="Please enter a valid email address.">
+            <div class="form-error">Please enter a valid email address.</div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-ed-footer">
+        <button type="button" class="btn-outline-ed" data-modal-close="forgotPasswordModal">Cancel</button>
+        <button type="button" class="btn-primary-ed" id="sendResetBtn">Send Reset Link</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Account Modal -->
+  <div class="modal-ed-backdrop" id="createAccountModal">
+    <div class="modal-ed" role="dialog" aria-modal="true" aria-labelledby="createAccountTitle">
+      <div class="modal-ed-header">
+        <h5 id="createAccountTitle">Create an Account</h5>
+        <button type="button" class="modal-close" data-modal-close="createAccountModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-ed-body">
+        <p class="text-muted" style="font-size:14px;margin-bottom:18px;">Create your EDESON account to start managing and printing recharge cards. <span class="demo-note">(Frontend demo only)</span></p>
+        <div class="inline-alert" id="signupAlert"></div>
+        <form id="signupForm" novalidate>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label-ed" for="signupName">Full Name</label>
+              <input type="text" class="form-control-ed" id="signupName" placeholder="Your full name" data-required="true">
+              <div class="form-error">Full name is required.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-ed" for="signupPhone">Phone Number</label>
+              <input type="tel" class="form-control-ed" id="signupPhone" placeholder="Phone number" data-required="true">
+              <div class="form-error">Phone number is required.</div>
+            </div>
+            <div class="col-12">
+              <label class="form-label-ed" for="signupEmail">Email Address</label>
+              <input type="email" class="form-control-ed" id="signupEmail" placeholder="Email address" data-required="true">
+              <div class="form-error">A valid email is required.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-ed" for="signupPassword">Password</label>
+              <div class="input-icon-wrap">
+                <input type="password" class="form-control-ed" id="signupPassword" placeholder="Create password" data-required="true">
+                <button type="button" class="input-icon-btn" data-toggle-password="signupPassword" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+              </div>
+              <div class="form-error">Password is required.</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label-ed" for="signupConfirm">Confirm Password</label>
+              <div class="input-icon-wrap">
+                <input type="password" class="form-control-ed" id="signupConfirm" placeholder="Confirm password" data-required="true">
+                <button type="button" class="input-icon-btn" data-toggle-password="signupConfirm" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+              </div>
+              <div class="form-error">Please confirm your password.</div>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-ed-footer">
+        <button type="button" class="btn-outline-ed" data-modal-close="createAccountModal">Cancel</button>
+        <button type="button" class="btn-primary-ed" id="createAccountBtn">Create Account</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Support Modal -->
+  <div class="modal-ed-backdrop" id="contactSupportModal">
+    <div class="modal-ed" role="dialog" aria-modal="true" aria-labelledby="contactSupportTitle">
+      <div class="modal-ed-header">
+        <h5 id="contactSupportTitle">Contact Support</h5>
+        <button type="button" class="modal-close" data-modal-close="contactSupportModal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-ed-body">
+        <p style="font-size:14px;color:#5a6b81;margin-bottom:20px;">Need help with EDESON Recharge Card Printing Software? Reach out through any of the channels below.</p>
+        <div class="d-flex flex-column gap-3">
+          <div class="d-flex align-items-start gap-3">
+            <div class="stat-icon blue" style="width:44px;height:44px;font-size:16px;"><i class="fa-solid fa-phone"></i></div>
+            <div>
+              <div class="fw-600" style="color:#1D2638;">Phone</div>
+              <div class="text-muted" style="font-size:14px;">+234 000 000 0000</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <div class="stat-icon green" style="width:44px;height:44px;font-size:16px;"><i class="fa-solid fa-envelope"></i></div>
+            <div>
+              <div class="fw-600" style="color:#1D2638;">Email</div>
+              <div class="text-muted" style="font-size:14px;">support@edesoninfotech.com</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <div class="stat-icon orange" style="width:44px;height:44px;font-size:16px;"><i class="fa-solid fa-location-dot"></i></div>
+            <div>
+              <div class="fw-600" style="color:#1D2638;">Office</div>
+              <div class="text-muted" style="font-size:14px;">Ikotun, Lagos, Nigeria</div>
+            </div>
+          </div>
+          <div class="d-flex align-items-start gap-3">
+            <div class="stat-icon navy" style="width:44px;height:44px;font-size:16px;"><i class="fa-solid fa-globe"></i></div>
+            <div>
+              <div class="fw-600" style="color:#1D2638;">Website</div>
+              <div class="text-muted" style="font-size:14px;">edesoninfotech.com.ng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-ed-footer">
+        <button type="button" class="btn-primary-ed" data-modal-close="contactSupportModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/app.js"></script>
+  <script>
+    (function () {
+      const loginForm = document.getElementById('loginForm');
+      const loginAlert = document.getElementById('loginAlert');
+      const loginBtn = document.getElementById('loginBtn');
+
+      loginForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        loginAlert.className = 'inline-alert';
+        loginAlert.innerHTML = '';
+
+        const email = document.getElementById('loginEmail');
+        const password = document.getElementById('loginPassword');
+        let ok = true;
+
+        [email, password].forEach(field => {
+          const err = field.closest('.form-group').querySelector('.form-error');
+          if (!field.value.trim()) {
+            field.classList.add('is-invalid');
+            err.classList.add('show');
+            ok = false;
+          } else {
+            field.classList.remove('is-invalid');
+            err.classList.remove('show');
+          }
+        });
+
+        if (!ok) return;
+
+        // Frontend-only demo interaction
+        loginBtn.disabled = true;
+        loginBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in...';
+
+        setTimeout(function () {
+          localStorage.setItem('edeson_demo_logged_in', '1');
+          localStorage.setItem('edeson_demo_user', email.value.trim());
+          loginAlert.className = 'inline-alert success show';
+          loginAlert.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>Login successful. Redirecting to dashboard...</span>';
+          setTimeout(function () {
+            window.location.href = 'dashboard.html';
+          }, 700);
+        }, 700);
+      });
+
+      // Modal triggers
+      document.getElementById('forgotPasswordLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        EdesonApp.openModal('forgotPasswordModal');
+      });
+      document.getElementById('createAccountLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        EdesonApp.openModal('createAccountModal');
+      });
+      document.getElementById('contactSupportLink').addEventListener('click', function (e) {
+        e.preventDefault();
+        EdesonApp.openModal('contactSupportModal');
+      });
+
+      // Forgot password demo
+      document.getElementById('sendResetBtn').addEventListener('click', function () {
+        const input = document.getElementById('resetEmail');
+        const alert = document.getElementById('forgotAlert');
+        const err = input.closest('.form-group').querySelector('.form-error');
+        const val = input.value.trim();
+        if (!val || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val)) {
+          input.classList.add('is-invalid');
+          err.classList.add('show');
+          return;
+        }
+        input.classList.remove('is-invalid');
+        err.classList.remove('show');
+        alert.className = 'inline-alert success show';
+        alert.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>Password reset instruction has been sent (frontend demo).</span>';
+        input.value = '';
+      });
+
+      // Create account demo
+      document.getElementById('createAccountBtn').addEventListener('click', function () {
+        const form = document.getElementById('signupForm');
+        const fields = form.querySelectorAll('[data-required]');
+        let ok = true;
+        fields.forEach(field => {
+          const err = field.closest('.col-md-6, .col-12').querySelector('.form-error');
+          const val = field.value.trim();
+          let valid = !!val;
+          if (field.id === 'signupEmail') valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val);
+          if (field.id === 'signupConfirm') valid = val && val === document.getElementById('signupPassword').value;
+          if (!valid) {
+            field.classList.add('is-invalid');
+            if (err) { err.textContent = field.id === 'signupConfirm' ? 'Passwords do not match.' : err.textContent; err.classList.add('show'); }
+            ok = false;
+          } else {
+            field.classList.remove('is-invalid');
+            if (err) err.classList.remove('show');
+          }
+        });
+        if (!ok) return;
+        const alert = document.getElementById('signupAlert');
+        alert.className = 'inline-alert success show';
+        alert.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>Account created successfully (frontend demo). You can now sign in.</span>';
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>

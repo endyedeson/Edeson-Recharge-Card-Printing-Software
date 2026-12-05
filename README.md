@@ -54,6 +54,18 @@ The application is designed to support:
 - Glo
 - 9mobile
 
+## Stage 1 Frontend Structure
+
+```text
+/assets
+  /css        (style.css, responsive.css)
+  /js         (app.js, dashboard.js, printing.js)
+  /images     (logos, illustrations, networks)
+/pages        (user-facing frontend pages)
+/admin        (admin frontend pages)
+index.html
+```
+
 ## Technology Stack
 
 ### Frontend
@@ -115,16 +127,17 @@ The application is designed to support:
 - cPanel deployment.
 - Documentation.
 
-## Installation
+## Installation / Running (Stage 1 Frontend)
 
-The frontend development version can be opened directly in a modern web browser.
+This Stage 1 deliverable is a static frontend (no backend, no database).
 
 1. Clone or download this repository.
-2. Extract the project files.
-3. Open the project folder.
-4. Open `index.html` in your browser.
+2. Open the project folder.
+3. Open `index.html` in a modern web browser (or open `pages/login.html` directly).
 
-**Note:** The initial frontend version uses demonstration data and does not perform actual recharge PIN transactions. PHP and MySQL functionality will be introduced during backend development.
+No Node.js, NPM, build step, or server is required.
+
+**Note:** The frontend uses sample/demo data only and does not perform real authentication, PIN imports, wallet funding, or recharge PIN allocation. PHP and MySQL functionality will be added in Stage 2.
 
 ## Future Integrations
 
