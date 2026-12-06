@@ -55,9 +55,9 @@
               <table class="table-ed">
                 <thead><tr><th>User</th><th>Transactions</th><th>PINs Printed</th><th>Wallet Funded</th><th>Status</th></tr></thead>
                 <tbody>
-                  <tr><td><span class="fw-600" style="color:#1D2638;">Endy Edeson</span></td><td>86</td><td>1,250</td><td>₦75,000</td><td><span class="badge-status success">Active</span></td></tr>
-                  <tr><td><span class="fw-600" style="color:#1D2638;">Chinedu Okafor</span></td><td>54</td><td>980</td><td>₦50,000</td><td><span class="badge-status success">Active</span></td></tr>
-                  <tr><td><span class="fw-600" style="color:#1D2638;">Amina Yusuf</span></td><td>31</td><td>620</td><td>₦35,000</td><td><span class="badge-status failed">Suspended</span></td></tr>
+                  <tr><td><span class="fw-600" style="color:#1f3250;">Endy Edeson</span></td><td>86</td><td>1,250</td><td>₦75,000</td><td><span class="badge-status success">Active</span></td></tr>
+                  <tr><td><span class="fw-600" style="color:#1f3250;">Chinedu Okafor</span></td><td>54</td><td>980</td><td>₦50,000</td><td><span class="badge-status success">Active</span></td></tr>
+                  <tr><td><span class="fw-600" style="color:#1f3250;">Amina Yusuf</span></td><td>31</td><td>620</td><td>₦35,000</td><td><span class="badge-status failed">Suspended</span></td></tr>
                 </tbody>
               </table>
             </div>
@@ -72,7 +72,7 @@
   <script>
     document.addEventListener('edeson:ready', function () {
       if (typeof Chart === 'undefined') return;
-      new Chart(document.getElementById('adminTxChart'), { type:'bar', data:{ labels:['Nov','Dec','Jan','Feb','Mar','Apr'], datasets:[{ label:'Transactions', data:[28,40,35,55,72,82], backgroundColor:'#3775D7', borderRadius:8, borderSkipped:false, barPercentage:0.55 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{grid:{display:false}}, y:{beginAtZero:true, grid:{color:'#edf1f6'}} } } });
+      new Chart(document.getElementById('adminTxChart'), { type:'bar', data:{ labels:['Nov','Dec','Jan','Feb','Mar','Apr'], datasets:[{ label:'Transactions', data:[28,40,35,55,72,82], backgroundColor:'#1557B8', borderRadius:8, borderSkipped:false, barPercentage:0.55 }] }, options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{ x:{grid:{display:false}}, y:{beginAtZero:true, grid:{color:'#edf1f6'}} } } });
       new Chart(document.getElementById('adminNetworkChart'), { type:'doughnut', data:{ labels:['MTN','Airtel','Glo','9mobile'], datasets:[{ data:[45,25,18,12], backgroundColor:['#ffcc00','#e60000','#45b649','#006b53'], borderWidth:0 }] }, options:{ responsive:true, maintainAspectRatio:false, cutout:'68%', plugins:{ legend:{ position:'bottom', labels:{ boxWidth:12, usePointStyle:true } } } } });
     });
   </script>

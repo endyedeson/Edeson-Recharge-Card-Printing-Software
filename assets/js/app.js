@@ -60,23 +60,12 @@
     const p = inAdmin() ? '../pages/' : '';
     const a = inAdmin() ? '' : '../admin/';
     return [
-      { type: 'link', id: 'dashboard', label: 'Dashboard', icon: icons.dashboard, href: p + 'dashboard.html' },
+      { type: 'link', id: 'dashboard', label: 'Edeson Dashboard', icon: icons.dashboard, href: p + 'dashboard.html' },
       { type: 'link', id: 'fund-wallet', label: 'Fund Wallet', icon: icons.fund, href: p + 'fund-wallet.html' },
-      {
-        type: 'group', id: 'print-group', label: 'Print Recharge Cards', icon: icons.print,
-        children: [
-          { id: 'print-cards', label: 'Print Recharge Cards', href: p + 'print-cards.html' },
-          { id: 'printing-history', label: 'Printing History', href: p + 'printing-history.html' }
-        ]
-      },
-      {
-        type: 'group', id: 'inventory-group', label: 'PIN Inventory', icon: icons.inventory,
-        children: [
-          { id: 'inventory', label: 'Available PINs', href: p + 'inventory.html' },
-          { id: 'import-pins', label: 'Import PINs', href: p + 'import-pins.html' },
-          { id: 'used-pins', label: 'Used PINs', href: p + 'inventory.html?status=used' }
-        ]
-      },
+      { type: 'link', id: 'print-cards', label: 'Print Recharge Cards', icon: icons.print, href: p + 'print-cards.html' },
+      { type: 'link', id: 'inventory', label: 'PIN Inventory', icon: icons.inventory, href: p + 'inventory.html' },
+      { type: 'link', id: 'import-pins', label: 'Import PINs', icon: icons.import, href: p + 'import-pins.html' },
+      { type: 'link', id: 'printing-history', label: 'Printing History', icon: 'fa-solid fa-clock-rotate-left', href: p + 'printing-history.html' },
       { type: 'link', id: 'transactions', label: 'Transactions History', icon: icons.transactions, href: p + 'transactions.html' },
       { type: 'link', id: 'wallet-history', label: 'Wallet Funding History', icon: icons.walletHistory, href: p + 'wallet-history.html' },
       { type: 'link', id: 'reports', label: 'Reports', icon: icons.reports, href: p + 'reports.html' },
@@ -181,21 +170,37 @@
     const mount = document.getElementById('appTopbar');
     if (!mount) return;
     const title = document.body.dataset.pageTitle || 'Dashboard';
-    const subtitle = document.body.dataset.pageSubtitle || 'Manage your recharge card operations';
     const profileHref = inAdmin() ? 'settings.html' : 'settings.html';
     const loginHref = inAdmin() ? '../pages/login.html' : 'login.html';
+    const homeHref = inAdmin() ? 'dashboard.html' : 'dashboard.html';
+    const section = inAdmin() ? 'Admin' : 'Workspace';
 
     mount.innerHTML = `
       <header class="topbar">
         <div class="topbar-left">
-          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle menu">
+          <button type="button" class="sidebar-toggle" id="sidebarToggle" aria-label="Open navigation menu" aria-controls="sidebar">
             <i class="fa-solid fa-bars"></i>
           </button>
-          <div class="page-title-wrap">
-            <h1>${escapeHtml(title)}</h1>
-            <p>${escapeHtml(subtitle)}</p>
+          <div class="breadcrumb-wrap" aria-label="Breadcrumb">
+            <a href="${homeHref}" class="breadcrumb-home"><i class="fa-solid fa-house"></i></a>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-section">${escapeHtml(section)}</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current">${escapeHtml(title)}</span>
           </div>
         </div>
+
+        <div class="topbar-center">
+          <a class="header-brand" href="${homeHref}" aria-label="EDESON home">
+            <span class="header-logo-mark">E</span>
+            <span class="header-brand-text">
+              <span class="brand-app-name">EDESON RECHARGE CARD PRINTING SOFTWARE</span>
+              <span class="brand-app-name-short">EDESON RCPS</span>
+              <span class="brand-app-name-mobile">EDESON</span>
+            </span>
+          </a>
+        </div>
+
         <div class="topbar-right">
           <div class="ed-dropdown">
             <button type="button" class="topbar-btn" id="notificationBtn" aria-label="Notifications" aria-haspopup="true">
@@ -219,7 +224,7 @@
                 </div>
               </div>
               <div class="notif-item">
-                <div class="notif-icon"><i class="fa-solid fa-print"></i></div>
+                <div class="notif-icon warn"><i class="fa-solid fa-print"></i></div>
                 <div class="notif-text">
                   <p>No printing activity yet. Start by importing PINs.</p>
                   <span>Sample notification</span>
@@ -229,19 +234,19 @@
           </div>
 
           <div class="ed-dropdown">
-            <button type="button" class="profile-trigger" id="profileBtn" aria-haspopup="true">
+            <button type="button" class="profile-trigger" id="profileBtn" aria-haspopup="true" aria-label="User menu">
               <span class="avatar">${APP.user.initials}</span>
               <span class="profile-meta">
                 <span class="name">${escapeHtml(APP.user.name)}</span>
                 <span class="role">${inAdmin() ? 'Administrator' : 'User'}</span>
               </span>
-              <i class="fa-solid fa-chevron-down" style="font-size:11px;color:#7b8ca3;margin-left:4px;"></i>
+              <i class="fa-solid fa-chevron-down profile-chevron"></i>
             </button>
             <div class="ed-dropdown-menu" id="profileMenu">
               <a class="ed-dropdown-item" href="${profileHref}"><i class="fa-regular fa-user"></i> My Profile</a>
               <a class="ed-dropdown-item" href="${profileHref}#password"><i class="fa-solid fa-lock"></i> Change Password</a>
               <div class="dropdown-divider"></div>
-              <a class="ed-dropdown-item" href="${loginHref}" data-action="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+              <a class="ed-dropdown-item logout-item" href="${loginHref}" data-action="logout"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
             </div>
           </div>
         </div>

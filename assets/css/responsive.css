@@ -1,43 +1,53 @@
-/* Responsive rules for EDESON */
+/* Responsive rules for EDESON (right-sidebar redesign) */
 
 @media (max-width: 1199.98px) {
-  .welcome-card h2 { font-size: 24px; }
+  .welcome-card h2 { font-size: 26px; }
   .wallet-amount { font-size: 34px; }
+  .topbar-center .brand-app-name { font-size: 13px; }
 }
 
 @media (max-width: 991.98px) {
   .sidebar {
-    transform: translateX(-100%);
+    transform: translateX(100%);
     box-shadow: none;
+    right: 0;
+    left: auto;
   }
   .sidebar.show {
     transform: translateX(0);
-    box-shadow: 12px 0 30px rgba(0,0,0,0.12);
+    box-shadow: -12px 0 30px rgba(0,0,0,0.16);
   }
-  .main-wrap { margin-left: 0; }
+  .main-wrap { margin-right: 0; margin-left: 0; }
   .page-content { padding: 22px; }
-  .topbar { padding: 14px 20px; }
+  .topbar { padding: 12px 18px; }
+  .topbar-center .brand-app-name { display: none; }
+  .topbar-center .brand-app-name-short { display: block; }
   .profile-meta { display: none; }
-  .profile-trigger { padding: 4px; }
+  .profile-trigger { padding: 4px; gap: 0; }
+  .profile-trigger .profile-chevron { display: none; }
   .welcome-card { padding: 24px; }
-  .welcome-illustration { width: 160px; min-width: 120px; }
-  .auth-card { grid-template-columns: 1fr; max-width: 680px; min-height: auto; }
-  .auth-illustration { min-height: auto; padding: 34px 24px; }
-  .auth-form-side { padding: 10px 0; max-width: 100%; }
-  .auth-top { padding: 20px 24px; }
-  .auth-wrap { padding: 10px 24px 30px; }
+  .welcome-illustration { width: 170px; min-width: 130px; }
+  .auth-panel { grid-template-columns: 1fr; }
+  .auth-showcase { border-right: 0; border-bottom: 1px solid #e1eaf6; padding: 30px 24px; }
+  .auth-form-panel { padding: 30px 24px; }
+  .auth-topbar { padding: 22px 24px 8px; flex-direction: column; align-items: flex-start; }
+  .auth-main { padding: 14px 20px 24px; }
+  .auth-showcase h2 { font-size: 32px; }
 }
 
 @media (max-width: 767.98px) {
   .page-content { padding: 18px 16px; }
-  .topbar { padding: 12px 16px; min-height: 70px; }
-  .page-title-wrap h1 { font-size: 18px; }
-  .page-title-wrap p { display: none; }
+  .topbar { padding: 10px 14px; min-height: 72px; gap: 10px; }
+  .topbar-left { min-width: 44px; }
+  .topbar-right { min-width: 44px; justify-content: flex-end; gap: 8px; }
+  .topbar-center .header-logo-mark { width: 36px; height: 36px; font-size: 16px; }
+  .topbar-center .brand-app-name-short { font-size: 14px; letter-spacing: 0.5px; }
+  .breadcrumb-wrap { display: none; }
   .welcome-card {
     flex-direction: column;
     align-items: flex-start;
   }
-  .welcome-illustration { width: 180px; align-self: center; margin-bottom: -10px; }
+  .welcome-illustration { width: 190px; align-self: center; margin-bottom: -10px; }
   .wallet-card { padding: 24px; }
   .wallet-amount { font-size: 32px; }
   .network-card { padding: 20px; gap: 16px; }
@@ -54,33 +64,39 @@
   .filters-bar .filter-actions .btn-primary-ed,
   .filters-bar .filter-actions .btn-outline-ed { flex: 1; justify-content: center; }
   .pagination-ed { flex-direction: column; align-items: flex-start; }
-  .auth-top { flex-direction: column; align-items: flex-start; padding: 18px 20px; }
-  .auth-top-links { gap: 14px; flex-wrap: wrap; }
-  .auth-wrap { padding: 8px 16px 24px; }
-  .auth-form-side h1 { font-size: 28px; }
-  .auth-illustration-inner h2 { font-size: 24px; }
+  .auth-topbar { padding: 18px 16px 8px; }
+  .auth-main { padding: 10px 14px 20px; }
+  .auth-showcase, .auth-form-panel { padding: 24px 18px; }
+  .auth-form-heading h1 { font-size: 30px; }
+  .auth-showcase h2 { font-size: 28px; }
+  .auth-brand-name { font-size: 24px; }
+  .auth-brand-product { font-size: 10px; letter-spacing: 0.8px; }
+  .print-config-summary { grid-template-columns: 1fr; }
   .stat-card { padding: 18px; }
   .modal-ed-header, .modal-ed-body, .modal-ed-footer { padding-left: 18px; padding-right: 18px; }
   .voucher-card { padding: 18px; }
   .voucher-pin-box .pin { font-size: 20px; }
+  .print-layout { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 575.98px) {
-  .topbar-right { gap: 8px; }
   .topbar-btn, .sidebar-toggle { width: 40px; height: 40px; }
-  .welcome-card h2 { font-size: 22px; }
+  .topbar-center .brand-app-name-short { display: none; }
+  .topbar-center .brand-app-name-mobile { display: block; }
+  .welcome-card h2 { font-size: 24px; }
   .network-meta-row { font-size: 13px; }
-  .tabs-ed { gap: 0; }
-  .tab-ed-btn { padding: 12px 12px; font-size: 13px; }
+  .tabs-ed { gap: 0; overflow-x: auto; flex-wrap: nowrap; }
+  .tab-ed-btn { padding: 12px 12px; font-size: 13px; white-space: nowrap; }
   .auth-footer { padding: 16px 20px 24px; }
   .page-actions { width: 100%; }
   .page-actions .btn-primary-ed, .page-actions .btn-outline-ed { width: 100%; justify-content: center; }
+  .stat-value { font-size: 22px; }
 }
 
-/* Sidebar desktop collapsed state */
+/* Sidebar desktop collapsed state (right side) */
 @media (min-width: 992px) {
-  body.sidebar-collapsed .sidebar { width: 88px; }
-  body.sidebar-collapsed .main-wrap { margin-left: 88px; }
+  body.sidebar-collapsed .sidebar { width: 92px; }
+  body.sidebar-collapsed .main-wrap { margin-right: 92px; margin-left: 0; }
   body.sidebar-collapsed .brand-text,
   body.sidebar-collapsed .menu-label,
   body.sidebar-collapsed .menu-link .menu-text,
@@ -91,4 +107,5 @@
   body.sidebar-collapsed .menu-link { justify-content: center; padding-left: 0; padding-right: 0; }
   body.sidebar-collapsed .menu-link .menu-icon { margin: 0; font-size: 18px; }
   body.sidebar-collapsed .menu-item { position: relative; }
+  body.sidebar-collapsed .menu-link.active::before { top: 8px; bottom: 8px; }
 }

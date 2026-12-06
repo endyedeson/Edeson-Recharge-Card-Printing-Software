@@ -83,7 +83,7 @@
           const i = requests.indexOf(r);
           const cls = r.status==='Approved'?'success':(r.status==='Pending'?'pending':'failed');
           return `<tr>
-            <td><span class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(r.ref)}</span></td>
+            <td><span class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(r.ref)}</span></td>
             <td>${EdesonApp.escapeHtml(r.user)}</td>
             <td>${EdesonApp.formatNairaShort(r.amount)}</td>
             <td>${EdesonApp.escapeHtml(r.method)}</td>
@@ -104,11 +104,11 @@
         const cls = r.status==='Approved'?'success':(r.status==='Pending'?'pending':'failed');
         document.getElementById('frModalBody').innerHTML = `
           <div class="row g-3">
-            <div class="col-6"><div class="muted-sm">Reference</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(r.ref)}</div></div>
-            <div class="col-6"><div class="muted-sm">User</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(r.user)}</div></div>
-            <div class="col-6"><div class="muted-sm">Amount</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.formatNairaShort(r.amount)}</div></div>
-            <div class="col-6"><div class="muted-sm">Payment Method</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(r.method)}</div></div>
-            <div class="col-6"><div class="muted-sm">Date</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.niceDate(r.date)}</div></div>
+            <div class="col-6"><div class="muted-sm">Reference</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(r.ref)}</div></div>
+            <div class="col-6"><div class="muted-sm">User</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(r.user)}</div></div>
+            <div class="col-6"><div class="muted-sm">Amount</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.formatNairaShort(r.amount)}</div></div>
+            <div class="col-6"><div class="muted-sm">Payment Method</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(r.method)}</div></div>
+            <div class="col-6"><div class="muted-sm">Date</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.niceDate(r.date)}</div></div>
             <div class="col-6"><div class="muted-sm">Status</div><div id="frModalStatus"><span class="badge-status ${cls}">${r.status}</span></div></div>
             <div class="col-12"><div class="muted-sm">Note</div><div style="color:#44556d;font-size:14px;">${EdesonApp.escapeHtml(r.note || 'No note provided.')}</div></div>
           </div>

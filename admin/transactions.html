@@ -64,7 +64,7 @@
         tbody.innerHTML = rows.map(t => {
           const cls = t.status==='Completed'?'success':(t.status==='Pending'?'pending':'failed');
           return `<tr>
-            <td><span class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(t.id)}</span></td>
+            <td><span class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(t.id)}</span></td>
             <td>${EdesonApp.niceDate(t.date)}</td>
             <td>${EdesonApp.escapeHtml(t.user)}</td>
             <td>${EdesonApp.escapeHtml(t.network)}</td>

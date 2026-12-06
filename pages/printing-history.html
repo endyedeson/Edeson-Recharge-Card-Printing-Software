@@ -124,7 +124,7 @@
         tbody.innerHTML = rows.map(r => {
           const badge = r.status === 'Printed' ? 'success' : 'pending';
           return `<tr>
-            <td><span class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(r.ref)}</span></td>
+            <td><span class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(r.ref)}</span></td>
             <td>${EdesonApp.escapeHtml(r.network)}</td>
             <td>₦${Number(r.denomination).toLocaleString()}</td>
             <td>${r.qty}</td>
@@ -149,21 +149,21 @@
           <div style="border:1px solid #e3e9f2;border-radius:12px;padding:24px;background:#fff;">
             <div style="display:flex;justify-content:space-between;gap:16px;align-items:flex-start;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #edf1f6;">
               <div>
-                <div style="font-size:20px;font-weight:800;color:#1D2638;">EDESON</div>
+                <div style="font-size:20px;font-weight:800;color:#1f3250;">EDESON</div>
                 <div style="font-size:12px;color:#6b7a90;">Recharge Card Printing Software</div>
               </div>
               <div style="text-align:right;">
                 <div style="font-size:13px;color:#6b7a90;">Receipt</div>
-                <div style="font-size:16px;font-weight:700;color:#1D2638;">${EdesonApp.escapeHtml(r.ref)}</div>
+                <div style="font-size:16px;font-weight:700;color:#1f3250;">${EdesonApp.escapeHtml(r.ref)}</div>
               </div>
             </div>
             <div class="row g-3">
-              <div class="col-6"><div class="muted-sm">Network</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(r.network)}</div></div>
-              <div class="col-6"><div class="muted-sm">Denomination</div><div class="fw-600" style="color:#1D2638;">₦${Number(r.denomination).toLocaleString()}</div></div>
-              <div class="col-6"><div class="muted-sm">Quantity Printed</div><div class="fw-600" style="color:#1D2638;">${r.qty}</div></div>
-              <div class="col-6"><div class="muted-sm">Date</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.niceDate(r.date)}</div></div>
+              <div class="col-6"><div class="muted-sm">Network</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(r.network)}</div></div>
+              <div class="col-6"><div class="muted-sm">Denomination</div><div class="fw-600" style="color:#1f3250;">₦${Number(r.denomination).toLocaleString()}</div></div>
+              <div class="col-6"><div class="muted-sm">Quantity Printed</div><div class="fw-600" style="color:#1f3250;">${r.qty}</div></div>
+              <div class="col-6"><div class="muted-sm">Date</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.niceDate(r.date)}</div></div>
               <div class="col-6"><div class="muted-sm">Status</div><div><span class="badge-status ${r.status==='Printed'?'success':'pending'}">${EdesonApp.escapeHtml(r.status)}</span></div></div>
-              <div class="col-6"><div class="muted-sm">Total Value</div><div class="fw-600" style="color:#1D2638;">₦${(r.qty * r.denomination).toLocaleString()}</div></div>
+              <div class="col-6"><div class="muted-sm">Total Value</div><div class="fw-600" style="color:#1f3250;">₦${(r.qty * r.denomination).toLocaleString()}</div></div>
             </div>
             <p class="demo-note mt-4 mb-0">This is a frontend demo receipt.</p>
           </div>`;

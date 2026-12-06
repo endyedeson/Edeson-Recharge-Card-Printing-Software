@@ -68,7 +68,7 @@
       const tbody = document.getElementById('networksBody');
       function render() {
         tbody.innerHTML = networks.map((n,i) => `<tr>
-          <td><span class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(n.name)}</span></td>
+          <td><span class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(n.name)}</span></td>
           <td>${EdesonApp.escapeHtml(n.code)}</td>
           <td><code style="font-size:12px;background:#f6f8fb;padding:4px 8px;border-radius:6px;">${EdesonApp.escapeHtml(n.ussd)}</code></td>
           <td><span class="badge-status ${n.status==='Active'?'success':'neutral'}">${n.status}</span></td>

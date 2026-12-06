@@ -110,19 +110,19 @@
                 <div class="d-flex flex-column gap-3">
                   <a href="users.html" class="d-flex align-items-center gap-3 p-3" style="border:1px solid #e6ecf4;border-radius:12px;color:inherit;">
                     <div class="stat-icon blue" style="width:46px;height:46px;font-size:17px;"><i class="fa-solid fa-users"></i></div>
-                    <div><div class="fw-600" style="color:#1D2638;">Manage Users</div><div class="muted-sm">View and manage accounts</div></div>
+                    <div><div class="fw-600" style="color:#1f3250;">Manage Users</div><div class="muted-sm">View and manage accounts</div></div>
                   </a>
                   <a href="import-pins.html" class="d-flex align-items-center gap-3 p-3" style="border:1px solid #e6ecf4;border-radius:12px;color:inherit;">
                     <div class="stat-icon green" style="width:46px;height:46px;font-size:17px;"><i class="fa-solid fa-file-import"></i></div>
-                    <div><div class="fw-600" style="color:#1D2638;">Import PINs</div><div class="muted-sm">Add recharge PIN stock</div></div>
+                    <div><div class="fw-600" style="color:#1f3250;">Import PINs</div><div class="muted-sm">Add recharge PIN stock</div></div>
                   </a>
                   <a href="funding-requests.html" class="d-flex align-items-center gap-3 p-3" style="border:1px solid #e6ecf4;border-radius:12px;color:inherit;">
                     <div class="stat-icon orange" style="width:46px;height:46px;font-size:17px;"><i class="fa-solid fa-hand-holding-dollar"></i></div>
-                    <div><div class="fw-600" style="color:#1D2638;">Review Funding</div><div class="muted-sm">Approve or reject requests</div></div>
+                    <div><div class="fw-600" style="color:#1f3250;">Review Funding</div><div class="muted-sm">Approve or reject requests</div></div>
                   </a>
                   <a href="activity-logs.html" class="d-flex align-items-center gap-3 p-3" style="border:1px solid #e6ecf4;border-radius:12px;color:inherit;">
                     <div class="stat-icon navy" style="width:46px;height:46px;font-size:17px;"><i class="fa-solid fa-list-check"></i></div>
-                    <div><div class="fw-600" style="color:#1D2638;">Activity Logs</div><div class="muted-sm">Monitor system actions</div></div>
+                    <div><div class="fw-600" style="color:#1f3250;">Activity Logs</div><div class="muted-sm">Monitor system actions</div></div>
                   </a>
                 </div>
               </div>
@@ -190,7 +190,7 @@
         tbody.innerHTML = requests.map((r, i) => {
           const cls = r.status === 'Approved' ? 'success' : (r.status === 'Pending' ? 'pending' : 'failed');
           return `<tr>
-            <td><span class="fw-600" style="color:#1D2638;">${r.ref}</span></td>
+            <td><span class="fw-600" style="color:#1f3250;">${r.ref}</span></td>
             <td>${r.user}</td>
             <td>${EdesonApp.formatNairaShort(r.amount)}</td>
             <td>${EdesonApp.niceDate(r.date)}</td>
@@ -207,10 +207,10 @@
         const r = requests[selected];
         document.getElementById('adminFundBody').innerHTML = `
           <div class="row g-3">
-            <div class="col-6"><div class="muted-sm">Reference</div><div class="fw-600" style="color:#1D2638;">${r.ref}</div></div>
-            <div class="col-6"><div class="muted-sm">User</div><div class="fw-600" style="color:#1D2638;">${r.user}</div></div>
-            <div class="col-6"><div class="muted-sm">Amount</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.formatNairaShort(r.amount)}</div></div>
-            <div class="col-6"><div class="muted-sm">Date</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.niceDate(r.date)}</div></div>
+            <div class="col-6"><div class="muted-sm">Reference</div><div class="fw-600" style="color:#1f3250;">${r.ref}</div></div>
+            <div class="col-6"><div class="muted-sm">User</div><div class="fw-600" style="color:#1f3250;">${r.user}</div></div>
+            <div class="col-6"><div class="muted-sm">Amount</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.formatNairaShort(r.amount)}</div></div>
+            <div class="col-6"><div class="muted-sm">Date</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.niceDate(r.date)}</div></div>
             <div class="col-6"><div class="muted-sm">Status</div><div id="adminFundStatus"><span class="badge-status ${r.status==='Approved'?'success':(r.status==='Pending'?'pending':'failed')}">${r.status}</span></div></div>
           </div>
           <p class="demo-note mt-4 mb-0">Frontend demo action. No real wallet is updated.</p>`;

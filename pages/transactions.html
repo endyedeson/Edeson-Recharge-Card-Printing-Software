@@ -147,7 +147,7 @@
         tbody.innerHTML = pageRows.map(t => {
           const cls = t.status === 'Completed' ? 'success' : (t.status === 'Pending' ? 'pending' : 'failed');
           return `<tr>
-            <td><span class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(t.id)}</span></td>
+            <td><span class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(t.id)}</span></td>
             <td>${EdesonApp.niceDate(t.date)}</td>
             <td>${EdesonApp.escapeHtml(t.network)}</td>
             <td>₦${Number(t.denomination).toLocaleString()}</td>
@@ -187,12 +187,12 @@
         if (!t) return;
         document.getElementById('txDetailBody').innerHTML = `
           <div class="row g-3">
-            <div class="col-6"><div class="muted-sm">Transaction ID</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(t.id)}</div></div>
-            <div class="col-6"><div class="muted-sm">Date</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.niceDate(t.date)}</div></div>
-            <div class="col-6"><div class="muted-sm">Network</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(t.network)}</div></div>
-            <div class="col-6"><div class="muted-sm">Denomination</div><div class="fw-600" style="color:#1D2638;">₦${Number(t.denomination).toLocaleString()}</div></div>
-            <div class="col-6"><div class="muted-sm">Quantity</div><div class="fw-600" style="color:#1D2638;">${t.qty}</div></div>
-            <div class="col-6"><div class="muted-sm">Amount</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.formatNairaShort(t.amount)}</div></div>
+            <div class="col-6"><div class="muted-sm">Transaction ID</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(t.id)}</div></div>
+            <div class="col-6"><div class="muted-sm">Date</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.niceDate(t.date)}</div></div>
+            <div class="col-6"><div class="muted-sm">Network</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(t.network)}</div></div>
+            <div class="col-6"><div class="muted-sm">Denomination</div><div class="fw-600" style="color:#1f3250;">₦${Number(t.denomination).toLocaleString()}</div></div>
+            <div class="col-6"><div class="muted-sm">Quantity</div><div class="fw-600" style="color:#1f3250;">${t.qty}</div></div>
+            <div class="col-6"><div class="muted-sm">Amount</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.formatNairaShort(t.amount)}</div></div>
             <div class="col-6"><div class="muted-sm">Status</div><div><span class="badge-status ${t.status==='Completed'?'success':(t.status==='Pending'?'pending':'failed')}">${EdesonApp.escapeHtml(t.status)}</span></div></div>
           </div>
           <p class="demo-note mt-4 mb-0">Frontend demo transaction record.</p>`;

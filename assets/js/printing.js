@@ -89,6 +89,15 @@ document.addEventListener('edeson:ready', function () {
     document.getElementById('estimatedValue').textContent = formatMoney(validQty * denomination);
     document.getElementById('previewTemplateLabel').textContent = templateSelect.options[templateSelect.selectedIndex].text;
 
+    const sNet = document.getElementById('summaryNetwork');
+    const sDen = document.getElementById('summaryDenom');
+    const sQty = document.getElementById('summaryQty');
+    const sTpl = document.getElementById('summaryTemplate');
+    if (sNet) sNet.textContent = network;
+    if (sDen) sDen.textContent = formatMoney(denomination);
+    if (sQty) sQty.textContent = validQty ? String(validQty) : '0';
+    if (sTpl) sTpl.textContent = templateSelect.options[templateSelect.selectedIndex].text.replace(/^Template \d+ - /, '');
+
     previewMount.innerHTML = buildVoucherHTML({
       network,
       denomination,

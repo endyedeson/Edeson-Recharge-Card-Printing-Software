@@ -4,7 +4,7 @@
 document.addEventListener('edeson:ready', function () {
   const greetingEl = document.getElementById('welcomeGreeting');
   if (greetingEl && window.EdesonApp) {
-    greetingEl.textContent = EdesonApp.getGreeting() + ', Endy Edeson';
+    greetingEl.textContent = 'Welcome Back, Endy Edeson!';
   }
 
   // Refresh balance demo
@@ -33,7 +33,7 @@ document.addEventListener('edeson:ready', function () {
       const statusClass = t.status === 'Completed' ? 'success' : (t.status === 'Pending' ? 'pending' : 'failed');
       return `
         <tr>
-          <td><span class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(t.id)}</span></td>
+          <td><span class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(t.id)}</span></td>
           <td>${EdesonApp.niceDate(t.date)}</td>
           <td>${EdesonApp.escapeHtml(t.network)}</td>
           <td>${EdesonApp.formatNairaShort(t.amount)}</td>

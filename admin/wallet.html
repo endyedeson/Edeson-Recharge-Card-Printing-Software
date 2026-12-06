@@ -78,9 +78,9 @@
         tbody.innerHTML = rows.map(w => {
           const i = wallets.indexOf(w);
           return `<tr>
-            <td><span class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(w.name)}</span></td>
+            <td><span class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(w.name)}</span></td>
             <td>${EdesonApp.escapeHtml(w.email)}</td>
-            <td><span class="fw-700" style="color:#1D2638;">${EdesonApp.formatNaira(w.balance)}</span></td>
+            <td><span class="fw-700" style="color:#1f3250;">${EdesonApp.formatNaira(w.balance)}</span></td>
             <td>${EdesonApp.formatNairaShort(w.funded)}</td>
             <td>${EdesonApp.formatNairaShort(w.spent)}</td>
             <td><button class="btn-outline-ed btn-sm-ed" data-adjust="${i}"><i class="fa-solid fa-pen"></i> Adjust</button></td>

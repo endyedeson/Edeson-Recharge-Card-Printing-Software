@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="../assets/css/style.css">
   <link rel="stylesheet" href="../assets/css/responsive.css">
 </head>
-<body data-active-page="dashboard" data-page-title="Dashboard" data-page-subtitle="Welcome to your recharge card management overview">
+<body data-active-page="dashboard" data-page-title="Dashboard" data-page-subtitle="Overview of your wallet, PIN inventory, and recharge card activity">
   <div class="page-shell">
     <div id="appSidebar"></div>
 
@@ -22,11 +22,12 @@
       <main class="page-content">
         <!-- Welcome + Wallet -->
         <div class="row g-4 mb-4 align-items-stretch">
-          <div class="col-lg-8">
+          <div class="col-lg-7">
             <div class="welcome-card h-100">
               <div class="welcome-copy">
-                <h2 id="welcomeGreeting">Good morning, Endy Edeson</h2>
-                <p>Manage your recharge card inventory, print vouchers, and track your business activity from one simple dashboard.</p>
+                <span class="welcome-kicker"><i class="fa-solid fa-circle" style="font-size:7px;color:#FFC928;"></i> Your workspace</span>
+                <h2 id="welcomeGreeting">Welcome Back, Endy Edeson!</h2>
+                <p>Manage your recharge card inventory, print vouchers, and track your business activity from one simple, secure dashboard.</p>
                 <div class="mt-4 d-flex gap-2 flex-wrap">
                   <a href="print-cards.html" class="btn-primary-ed"><i class="fa-solid fa-print"></i> Print Recharge Cards</a>
                   <a href="import-pins.html" class="btn-outline-ed"><i class="fa-solid fa-file-import"></i> Import PINs</a>
@@ -36,29 +37,26 @@
                 <svg viewBox="0 0 260 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <defs>
                     <linearGradient id="wg" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stop-color="#5a93e6"/><stop offset="100%" stop-color="#3775D7"/>
+                      <stop offset="0%" stop-color="#2b74da"/><stop offset="100%" stop-color="#103B78"/>
                     </linearGradient>
                   </defs>
                   <ellipse cx="130" cy="178" rx="100" ry="12" fill="#e6eef9"/>
                   <circle cx="188" cy="70" r="38" fill="#eef4fd"/>
-                  <!-- desk -->
+                  <circle cx="56" cy="52" r="10" fill="#FFF4C2"/>
                   <rect x="55" y="120" width="150" height="18" rx="4" fill="#dbe7f6"/>
                   <rect x="80" y="138" width="10" height="35" rx="3" fill="#cfdced"/>
                   <rect x="170" y="138" width="10" height="35" rx="3" fill="#cfdced"/>
-                  <!-- monitor -->
-                  <rect x="92" y="62" width="76" height="52" rx="6" fill="#1D2638"/>
-                  <rect x="97" y="67" width="66" height="38" rx="3" fill="#eef5ff"/>
-                  <rect x="103" y="74" width="28" height="4" rx="2" fill="#3775D7" opacity="0.4"/>
+                  <rect x="92" y="62" width="76" height="52" rx="6" fill="#103B78"/>
+                  <rect x="97" y="67" width="66" height="38" rx="3" fill="#f4f8ff"/>
+                  <rect x="103" y="74" width="28" height="4" rx="2" fill="#1557B8" opacity="0.45"/>
                   <rect x="103" y="83" width="40" height="3" rx="1.5" fill="#d5e2f3"/>
                   <rect x="103" y="90" width="34" height="3" rx="1.5" fill="#d5e2f3"/>
-                  <rect x="148" y="82" width="10" height="16" rx="2" fill="#dbeafc"/>
+                  <rect x="148" y="82" width="10" height="16" rx="2" fill="#FFF1B8"/>
                   <rect x="122" y="114" width="16" height="8" rx="2" fill="#9fb3cc"/>
-                  <!-- person -->
                   <circle cx="72" cy="78" r="16" fill="#f2c9a0"/>
                   <path d="M56 78c0-14 7-22 18-23 11 0 18 8 18 20-4-8-10-12-18-12s-14 4-18 15z" fill="#2f3a4d"/>
                   <path d="M52 125c0-20 10-30 24-32h8c14 2 24 13 24 32z" fill="url(#wg)"/>
                   <path d="M80 125c8 10 22 18 38 16" stroke="#f2c9a0" stroke-width="8" stroke-linecap="round"/>
-                  <!-- small card -->
                   <rect x="182" y="98" width="40" height="26" rx="4" fill="#fff" stroke="#d7e3f3"/>
                   <rect x="187" y="103" width="10" height="10" rx="5" fill="#ffcc00"/>
                   <text x="202" y="110" font-size="5" font-family="Arial" font-weight="700" fill="#66788f">MTN</text>
@@ -68,20 +66,24 @@
             </div>
           </div>
 
-          <div class="col-lg-4">
+          <div class="col-lg-5">
             <div class="wallet-card h-100">
               <div>
                 <div class="wallet-label">
-                  <span>Wallet Balance</span>
+                  <span><i class="fa-solid fa-wallet me-2" style="color:#FFC928;"></i>Wallet Balance</span>
                   <button type="button" class="wallet-refresh" id="refreshBalanceBtn" aria-label="Refresh balance" title="Refresh balance">
                     <i class="fa-solid fa-rotate"></i>
                   </button>
                 </div>
                 <div class="wallet-amount" id="walletBalanceAmount">₦18.50</div>
+                <p class="wallet-subtext">Available for recharge card printing and service charges.</p>
               </div>
-              <a href="fund-wallet.html" class="btn-fund">
-                <i class="fa-solid fa-plus-circle"></i> Fund Wallet
-              </a>
+              <div class="wallet-card-footer">
+                <a href="fund-wallet.html" class="btn-fund">
+                  <i class="fa-solid fa-plus-circle"></i> Fund Wallet
+                </a>
+                <span class="wallet-safe-note"><i class="fa-solid fa-shield-halved"></i> Secure account</span>
+              </div>
             </div>
           </div>
         </div>
@@ -193,8 +195,43 @@
           </div>
         </div>
 
-        <!-- Recent activity -->
-        <div class="row g-4">
+        <!-- Stats + Recent activity -->
+        <div class="row g-4 mb-1">
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon blue"><i class="fa-solid fa-boxes-stacked"></i></div>
+              <div class="stat-label">Available PINs</div>
+              <div class="stat-value">0</div>
+              <div class="stat-note">Across all networks (demo)</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon green"><i class="fa-solid fa-print"></i></div>
+              <div class="stat-label">PINs Printed</div>
+              <div class="stat-value">0</div>
+              <div class="stat-note">Total printed vouchers</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon orange"><i class="fa-solid fa-wallet"></i></div>
+              <div class="stat-label">Wallet Balance</div>
+              <div class="stat-value">₦18.50</div>
+              <div class="stat-note">Current available balance</div>
+            </div>
+          </div>
+          <div class="col-md-6 col-xl-3">
+            <div class="stat-card h-100">
+              <div class="stat-icon navy"><i class="fa-solid fa-receipt"></i></div>
+              <div class="stat-label">Transactions</div>
+              <div class="stat-value">5</div>
+              <div class="stat-note">Recent demo records</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4 mt-1">
           <div class="col-lg-8">
             <div class="card-soft h-100">
               <div class="card-header-clean">
@@ -235,31 +272,41 @@
               </div>
               <div class="card-body-clean">
                 <div class="d-flex flex-column gap-3">
-                  <a href="print-cards.html" class="d-flex align-items-center gap-3 p-3" style="border:1px solid #e6ecf4;border-radius:12px;color:inherit;">
+                  <a href="print-cards.html" class="quick-action-link">
                     <div class="stat-icon blue" style="width:46px;height:46px;font-size:17px;"><i class="fa-solid fa-print"></i></div>
                     <div>
-                      <div class="fw-600" style="color:#1D2638;">Print Recharge Cards</div>
+                      <div class="fw-600 quick-action-title">Print Recharge Cards</div>
                       <div class="muted-sm">Generate and print vouchers</div>
                     </div>
                   </a>
-                  <a href="import-pins.html" class="d-flex align-items-center gap-3 p-3" style="border:1px solid #e6ecf4;border-radius:12px;color:inherit;">
+                  <a href="import-pins.html" class="quick-action-link">
                     <div class="stat-icon green" style="width:46px;height:46px;font-size:17px;"><i class="fa-solid fa-file-import"></i></div>
                     <div>
-                      <div class="fw-600" style="color:#1D2638;">Import PINs</div>
+                      <div class="fw-600 quick-action-title">Import PINs</div>
                       <div class="muted-sm">Upload PINs from a CSV file</div>
                     </div>
                   </a>
-                  <a href="fund-wallet.html" class="d-flex align-items-center gap-3 p-3" style="border:1px solid #e6ecf4;border-radius:12px;color:inherit;">
+                  <a href="fund-wallet.html" class="quick-action-link">
                     <div class="stat-icon orange" style="width:46px;height:46px;font-size:17px;"><i class="fa-solid fa-wallet"></i></div>
                     <div>
-                      <div class="fw-600" style="color:#1D2638;">Fund Wallet</div>
+                      <div class="fw-600 quick-action-title">Fund Wallet</div>
                       <div class="muted-sm">Add funds to your account</div>
                     </div>
                   </a>
-                  <a href="reports.html" class="d-flex align-items-center gap-3 p-3" style="border:1px solid #e6ecf4;border-radius:12px;color:inherit;">
+                  <a href="reports.html" class="quick-action-link">
                     <div class="stat-icon navy" style="width:46px;height:46px;font-size:17px;"><i class="fa-solid fa-chart-column"></i></div>
                     <div>
-                      <div class="fw-600" style="color:#1D2638;">View Reports</div>
+                      <div class="fw-600 quick-action-title">View Reports</div>
+                      <div class="muted-sm">See business summaries</div>
+                    </div>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+                    <div>
+                      <div class="fw-600" style="color:#1f3250;">View Reports</div>
                       <div class="muted-sm">See business performance</div>
                     </div>
                   </a>

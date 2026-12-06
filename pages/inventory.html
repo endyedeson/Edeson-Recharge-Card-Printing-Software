@@ -221,12 +221,12 @@
           if (!item) return;
           document.getElementById('pinViewBody').innerHTML = `
             <div class="row g-3">
-              <div class="col-6"><div class="muted-sm">Network</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(item.network)}</div></div>
-              <div class="col-6"><div class="muted-sm">Denomination</div><div class="fw-600" style="color:#1D2638;">₦${Number(item.denomination).toLocaleString()}</div></div>
-              <div class="col-12"><div class="muted-sm">PIN (Sample)</div><div class="fw-600" style="color:#1D2638;font-family:Consolas,monospace;font-size:18px;letter-spacing:1px;">${EdesonApp.escapeHtml(item.pin)}</div></div>
-              <div class="col-6"><div class="muted-sm">Serial Number</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.escapeHtml(item.serial)}</div></div>
+              <div class="col-6"><div class="muted-sm">Network</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(item.network)}</div></div>
+              <div class="col-6"><div class="muted-sm">Denomination</div><div class="fw-600" style="color:#1f3250;">₦${Number(item.denomination).toLocaleString()}</div></div>
+              <div class="col-12"><div class="muted-sm">PIN (Sample)</div><div class="fw-600" style="color:#1f3250;font-family:Consolas,monospace;font-size:18px;letter-spacing:1px;">${EdesonApp.escapeHtml(item.pin)}</div></div>
+              <div class="col-6"><div class="muted-sm">Serial Number</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.escapeHtml(item.serial)}</div></div>
               <div class="col-6"><div class="muted-sm">Status</div><div><span class="badge-status ${item.status==='Available'?'success':'neutral'}">${EdesonApp.escapeHtml(item.status)}</span></div></div>
-              <div class="col-6"><div class="muted-sm">Date Added</div><div class="fw-600" style="color:#1D2638;">${EdesonApp.niceDate(item.date)}</div></div>
+              <div class="col-6"><div class="muted-sm">Date Added</div><div class="fw-600" style="color:#1f3250;">${EdesonApp.niceDate(item.date)}</div></div>
             </div>
             <p class="demo-note mt-4 mb-0">This is sample frontend data for demonstration.</p>`;
           EdesonApp.openModal('pinViewModal');

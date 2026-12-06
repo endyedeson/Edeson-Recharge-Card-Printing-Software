@@ -68,7 +68,7 @@
       const tbody = document.getElementById('denomBody');
       function render() {
         tbody.innerHTML = denoms.map((d,i) => `<tr>
-          <td><span class="fw-700" style="color:#1D2638;">₦${Number(d.value).toLocaleString()}</span></td>
+          <td><span class="fw-700" style="color:#1f3250;">₦${Number(d.value).toLocaleString()}</span></td>
           <td>${Number(d.value).toLocaleString()}</td>
           <td>${EdesonApp.escapeHtml(d.desc || '-')}</td>
           <td><span class="badge-status ${d.status==='Active'?'success':'neutral'}">${d.status}</span></td>
