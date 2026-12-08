@@ -33,6 +33,7 @@
   .auth-topbar { padding: 22px 24px 8px; flex-direction: column; align-items: flex-start; }
   .auth-main { padding: 14px 20px 24px; }
   .auth-showcase h2 { font-size: 32px; }
+  .home-services-grid, .home-info-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 
 @media (max-width: 767.98px) {
@@ -64,7 +65,11 @@
   .filters-bar .filter-actions .btn-primary-ed,
   .filters-bar .filter-actions .btn-outline-ed { flex: 1; justify-content: center; }
   .pagination-ed { flex-direction: column; align-items: flex-start; }
-  .auth-topbar { padding: 18px 16px 8px; }
+  .auth-topbar { padding: 18px 16px 8px; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .auth-mobile-nav-toggle { display: inline-flex; }
+  .auth-top-actions { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 6px; padding-top: 4px; }
+  .auth-top-actions.show { display: flex; }
+  .auth-top-link { width: 100%; justify-content: flex-start; background: #fff; border-color: #e3eaf4; }
   .auth-main { padding: 10px 14px 20px; }
   .auth-showcase, .auth-form-panel { padding: 24px 18px; }
   .auth-form-heading h1 { font-size: 30px; }
@@ -72,6 +77,24 @@
   .auth-brand-name { font-size: 24px; }
   .auth-brand-product { font-size: 10px; letter-spacing: 0.8px; }
   .print-config-summary { grid-template-columns: 1fr; }
+
+  /* MOBILE-ONLY: login/register immediately below header */
+  .auth-home-layout { grid-template-columns: 1fr; gap: 16px; }
+  .auth-home-layout > .auth-showcase,
+  .auth-home-layout > .auth-form-panel { border-radius: 20px; border: 1px solid #dfe8f4; box-shadow: 0 10px 28px rgba(16,59,120,0.07); }
+  .auth-mobile-order-login { order: 1; }
+  .auth-mobile-order-services { order: 2; }
+  .auth-mobile-order-info { order: 3; }
+  .auth-mobile-order-extra { order: 4; }
+  .home-services-section, .home-extra-section { padding: 0; margin-top: 0; }
+  .home-section-inner { padding: 24px 18px; border-radius: 20px; }
+  .home-services-grid, .home-info-grid { grid-template-columns: 1fr; }
+  .home-section-head h2 { font-size: 26px; }
+  .services-main { padding: 10px 14px 20px; }
+  .services-hero { padding: 28px 20px; border-radius: 20px; }
+  .services-hero h1 { font-size: 30px; }
+  .services-grid { grid-template-columns: 1fr; }
+  .services-hero-actions .btn-primary-ed, .services-hero-actions .btn-outline-ed { width: 100%; justify-content: center; }
   .stat-card { padding: 18px; }
   .modal-ed-header, .modal-ed-body, .modal-ed-footer { padding-left: 18px; padding-right: 18px; }
   .voucher-card { padding: 18px; }
@@ -88,6 +111,8 @@
   .tabs-ed { gap: 0; overflow-x: auto; flex-wrap: nowrap; }
   .tab-ed-btn { padding: 12px 12px; font-size: 13px; white-space: nowrap; }
   .auth-footer { padding: 16px 20px 24px; }
+  .auth-brand-mark { width: 46px; height: 46px; font-size: 20px; }
+  .auth-form-row { flex-direction: column; align-items: flex-start; gap: 10px; }
   .page-actions { width: 100%; }
   .page-actions .btn-primary-ed, .page-actions .btn-outline-ed { width: 100%; justify-content: center; }
   .stat-value { font-size: 22px; }

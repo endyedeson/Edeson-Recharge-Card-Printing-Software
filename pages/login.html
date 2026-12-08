@@ -23,15 +23,20 @@
           <span class="auth-brand-product">RECHARGE CARD PRINTING SOFTWARE</span>
         </span>
       </a>
-      <div class="auth-top-actions">
+      <button type="button" class="auth-mobile-nav-toggle" id="authMobileNavToggle" aria-label="Open menu" aria-expanded="false" aria-controls="authTopActions">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <nav class="auth-top-actions" id="authTopActions" aria-label="Primary">
+        <a href="our-services.html" class="auth-top-link"><i class="fa-solid fa-briefcase"></i> Our Services</a>
         <a href="faq.html" class="auth-top-link"><i class="fa-regular fa-circle-question"></i> FAQ</a>
         <a href="#" id="contactSupportLink" class="auth-top-link"><i class="fa-solid fa-headset"></i> Contact Support</a>
-      </div>
+      </nav>
     </header>
 
     <main class="auth-main">
-      <div class="auth-panel">
-        <section class="auth-showcase" aria-label="EDESON platform overview">
+      <div class="auth-home-layout">
+        <!-- Desktop: showcase left, login right. Mobile order controlled by CSS. -->
+        <section class="auth-showcase auth-mobile-order-info" aria-label="EDESON platform overview">
           <div class="auth-showcase-inner">
             <span class="auth-showcase-badge"><span class="dot"></span> Trusted recharge business workspace</span>
             <h2>Print recharge cards with confidence.</h2>
@@ -58,7 +63,7 @@
           </div>
         </section>
 
-        <section class="auth-form-panel" aria-label="Sign in form">
+        <section class="auth-form-panel auth-mobile-order-login" aria-label="Sign in form" id="login-register">
           <div class="auth-form-card">
             <div class="auth-form-heading">
               <span class="auth-kicker">Welcome back</span>
@@ -110,6 +115,79 @@
             <div class="auth-support-row">
               <span><i class="fa-solid fa-phone"></i> +234 000 000 0000</span>
               <span><i class="fa-solid fa-envelope"></i> support@edesoninfotech.com</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-services-section auth-mobile-order-services" id="our-services" aria-label="Our Services">
+          <div class="home-section-inner">
+            <div class="home-section-head">
+              <span class="home-section-kicker">Our Services</span>
+              <h2>Solutions built for your business growth</h2>
+              <p>Beyond recharge card printing, Edeson InfoTech Global Services offers professional digital and ICT services.</p>
+            </div>
+            <div class="home-services-grid">
+              <article class="home-service-card">
+                <div class="home-service-icon blue"><i class="fa-solid fa-laptop-code"></i></div>
+                <h3>Website Design</h3>
+                <p>Modern, responsive websites that represent your brand and convert visitors.</p>
+              </article>
+              <article class="home-service-card">
+                <div class="home-service-icon yellow"><i class="fa-solid fa-chalkboard-user"></i></div>
+                <h3>Website Design Training</h3>
+                <p>Practical training to help you build and manage professional websites.</p>
+              </article>
+              <article class="home-service-card">
+                <div class="home-service-icon red"><i class="fa-solid fa-bolt"></i></div>
+                <h3>Vibe Coding</h3>
+                <p>Build products faster with guided, AI-assisted coding and modern workflows.</p>
+              </article>
+              <article class="home-service-card">
+                <div class="home-service-icon blue"><i class="fa-solid fa-window-maximize"></i></div>
+                <h3>Web Application Development</h3>
+                <p>Custom web apps tailored to your business processes and goals.</p>
+              </article>
+              <article class="home-service-card">
+                <div class="home-service-icon yellow"><i class="fa-solid fa-mobile-screen-button"></i></div>
+                <h3>Mobile App Development</h3>
+                <p>User-friendly mobile apps that keep your customers connected on the go.</p>
+              </article>
+              <article class="home-service-card">
+                <div class="home-service-icon red"><i class="fa-solid fa-bullhorn"></i></div>
+                <h3>Digital Marketing</h3>
+                <p>Grow your reach with smart online marketing strategies that deliver results.</p>
+              </article>
+            </div>
+            <div class="home-services-cta">
+              <a href="our-services.html" class="btn-primary-ed"><i class="fa-solid fa-arrow-right"></i> View All Services</a>
+            </div>
+          </div>
+        </section>
+
+        <section class="home-extra-section auth-mobile-order-extra" aria-label="More information">
+          <div class="home-section-inner">
+            <div class="home-info-grid">
+              <div class="home-info-card">
+                <div class="home-info-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                <div>
+                  <h3>Secure &amp; Reliable</h3>
+                  <p>Your account and business records are organized in one dependable workspace.</p>
+                </div>
+              </div>
+              <div class="home-info-card">
+                <div class="home-info-icon yellow"><i class="fa-solid fa-print"></i></div>
+                <div>
+                  <h3>Easy Voucher Printing</h3>
+                  <p>Import PINs, preview templates, and print recharge cards with confidence.</p>
+                </div>
+              </div>
+              <div class="home-info-card">
+                <div class="home-info-icon red"><i class="fa-solid fa-headset"></i></div>
+                <div>
+                  <h3>Support When You Need It</h3>
+                  <p>Get help from Edeson InfoTech Global Services whenever you need assistance.</p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -212,28 +290,28 @@
           <div class="d-flex align-items-start gap-3">
             <div class="stat-icon blue" style="width:44px;height:44px;font-size:16px;"><i class="fa-solid fa-phone"></i></div>
             <div>
-              <div class="fw-600" style="color:#1f3250;">Phone</div>
+              <div class="fw-600" style="color:#1D2638;">Phone</div>
               <div class="text-muted" style="font-size:14px;">+234 000 000 0000</div>
             </div>
           </div>
           <div class="d-flex align-items-start gap-3">
             <div class="stat-icon green" style="width:44px;height:44px;font-size:16px;"><i class="fa-solid fa-envelope"></i></div>
             <div>
-              <div class="fw-600" style="color:#1f3250;">Email</div>
+              <div class="fw-600" style="color:#1D2638;">Email</div>
               <div class="text-muted" style="font-size:14px;">support@edesoninfotech.com</div>
             </div>
           </div>
           <div class="d-flex align-items-start gap-3">
             <div class="stat-icon orange" style="width:44px;height:44px;font-size:16px;"><i class="fa-solid fa-location-dot"></i></div>
             <div>
-              <div class="fw-600" style="color:#1f3250;">Office</div>
+              <div class="fw-600" style="color:#1D2638;">Office</div>
               <div class="text-muted" style="font-size:14px;">Ikotun, Lagos, Nigeria</div>
             </div>
           </div>
           <div class="d-flex align-items-start gap-3">
             <div class="stat-icon navy" style="width:44px;height:44px;font-size:16px;"><i class="fa-solid fa-globe"></i></div>
             <div>
-              <div class="fw-600" style="color:#1f3250;">Website</div>
+              <div class="fw-600" style="color:#1D2638;">Website</div>
               <div class="text-muted" style="font-size:14px;">edesoninfotech.com.ng</div>
             </div>
           </div>
@@ -348,6 +426,22 @@
         alert.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>Account created successfully (frontend demo). You can now sign in.</span>';
         form.reset();
       });
+
+      // Mobile top nav toggle
+      const navToggle = document.getElementById('authMobileNavToggle');
+      const navActions = document.getElementById('authTopActions');
+      if (navToggle && navActions) {
+        navToggle.addEventListener('click', function () {
+          const open = navActions.classList.toggle('show');
+          navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        navActions.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            navActions.classList.remove('show');
+            navToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
     })();
   </script>
 </body>
